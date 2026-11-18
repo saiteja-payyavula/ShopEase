@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>ShopEase - Modern Commerce Platform</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-fixed-dim":"#bec6e0","surface-variant":"#e0e3e5","tertiary-fixed-dim":"#bcc7de","tertiary-fixed":"#d8e3fb","on-primary-fixed-variant":"#003ea8","on-surface-variant":"#434655","surface-tint":"#0053db","surface-container":"#eceef0","inverse-on-surface":"#eff1f3","on-primary":"#ffffff","border-subtle":"#E2E8F0","error":"#ba1a1a","on-background":"#191c1e","primary":"#004ac6","outline":"#737686","primary-container":"#2563eb","text-muted":"#64748B","surface-card":"#FFFFFF","secondary":"#565e74","surface-container-lowest":"#ffffff","surface-dim":"#d8dadc","on-tertiary-container":"#ecf1ff","on-secondary-container":"#5c647a","on-secondary-fixed":"#131b2e","feedback-success":"#16A34A","background":"#f7f9fb","surface":"#f7f9fb","primary-fixed":"#dbe1ff","outline-variant":"#c3c6d7","on-secondary-fixed-variant":"#3f465c","surface-container-low":"#f2f4f6","primary-fixed-dim":"#b4c5ff","surface-container-high":"#e6e8ea","feedback-danger":"#DC2626","on-tertiary-fixed":"#111c2d","inverse-surface":"#2d3133","focus-ring":"#93C5FD","tertiary":"#4b566a","on-tertiary":"#ffffff","error-container":"#ffdad6","on-primary-container":"#eeefff","tertiary-container":"#636e83","on-error":"#ffffff","surface-container-highest":"#e0e3e5","on-primary-fixed":"#00174b","inverse-primary":"#b4c5ff","on-surface":"#191c1e","secondary-container":"#dae2fd","on-secondary":"#ffffff","secondary-fixed":"#dae2fd","on-error-container":"#93000a","on-tertiary-fixed-variant":"#3c475a","surface-bright":"#f7f9fb"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{gutter:"1.5rem","space-xl":"2rem","space-2xl":"3rem","space-xs":"0.25rem","margin-tablet":"2rem","gutter-mobile":"0.75rem","space-2xs":"0.125rem","space-3xl":"4.5rem","margin-desktop":"3rem","space-md":"1rem","space-lg":"1.5rem",margin:"1rem","gutter-desktop":"2rem","space-sm":"0.5rem"},fontFamily:{"display-hero":["Plus Jakarta Sans"],"label-caps":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-md":["Inter"],"label-lg":["Inter"],"body-lg":["Inter"],"title-md":["Inter"],"display-hero-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-sm":["Inter"]},fontSize:{"display-hero":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",fontWeight:"600"}],"display-hero-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface-card shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="bg-surface-container-high text-on-surface-variant font-body-sm text-body-sm px-gutter-desktop"><div class="max-w-7xl mx-auto h-9 flex items-center justify-between"><div class="flex items-center gap-space-lg"><span class="flex items-center gap-space-xs font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] text-primary">local_shipping</span>Free shipping on orders over $50</span><span class="hidden sm:inline-block text-outline-variant">|</span><span class="hidden sm:flex items-center gap-space-xs font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] text-primary">headset_mic</span>24/7 Support</span></div><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-xs font-label-md text-label-md hover:text-on-surface transition-colors" data-path="track-order" href="#"><span class="material-symbols-outlined text-[16px]">route</span>Track Order</a><span class="text-outline-variant">|</span><div class="flex items-center gap-space-xs font-label-md text-label-md cursor-pointer hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">language</span><span>USD ($)</span><span class="material-symbols-outlined text-[14px]">expand_more</span></div></div></div></div><div class="h-20 max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md shrink-0"><img alt="ShopEase Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCanZhqtzSHpdGcXu52CMpAua5IHZcSgNcP1D9IovrjbLS8aH8YVewLU8Hj44WMn295v2Q4OnQmJWNTkYcQe-b-U8fQqT09WVtw0rlH804diYMPxfj8BIGc2prYhjcYGOlB3btSSAaUsK3velDIMiyoHsuiSPdLW2ZKNGTbE3a5agZd6LHQEb63tC0nH1zMPqWd3LdcDfgffSDsz3jBYm2AUxN-6_XM7bMsc60EgeUh"/><a class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold" data-path="home" href="#">ShopEase</a></div><div class="hidden md:flex flex-1 max-w-2xl items-center relative"><div class="w-full flex items-center rounded-xl bg-surface-container-low shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:shadow-[0_10px_15px_-3px_rgba(15,23,42,0.06)] transition-all overflow-hidden focus-within:ring-2 focus-within:ring-focus-ring"><button class="h-12 px-space-md bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-space-xs shrink-0 hover:bg-surface-container-high transition-colors" type="button"><span>All Categories</span><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></button><div class="h-6 w-[1px] bg-outline-variant shrink-0"></div><input class="w-full h-12 px-space-md bg-transparent text-on-surface font-body-md text-body-md placeholder:text-text-muted outline-none" placeholder="Search for products, brands and more..." type="text"/><button aria-label="Search" class="h-12 px-space-lg bg-primary-container text-on-primary hover:bg-primary transition-colors flex items-center justify-center shrink-0" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button></div></div><div class="flex items-center gap-space-md shrink-0"><a class="hidden xl:flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="help-support" href="#"><span class="material-symbols-outlined text-[20px]">help_outline</span><span>Help</span></a><a class="relative p-space-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[24px]">favorite</span><span class="absolute top-1 right-1 w-4 h-4 bg-feedback-danger text-on-primary font-label-caps text-[10px] leading-4 text-center rounded-full">3</span></a><a class="flex items-center gap-space-sm p-space-sm rounded-lg hover:bg-surface-container-low transition-colors" data-path="cart" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[24px] text-on-surface">shopping_bag</span><span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-on-primary font-label-caps text-[10px] leading-4 text-center rounded-full">2</span></div><div class="hidden sm:flex flex-col text-left"><span class="font-label-caps text-label-caps text-text-muted leading-tight">CART</span><span class="font-label-md text-label-md text-on-surface font-semibold">$124.50</span></div></a><div class="h-8 w-[1px] bg-border-subtle hidden sm:block"></div><a class="flex items-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container-low transition-colors" data-path="customer-account" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuvStFQRnam2a3DXqzaKtW0EzNHVtEdiH85cnU2UQVmCsBmM22kvENBm0-j_g6SrsRvFdB4qq6o13JyTkP5PS2PzvtqD1RPUNKLN9TgFLC0D0Zl_L5bKpgyoJ8xXOqakYc_HoVA8Kx7woaDHhZII7C_cvfDK3_9STvhWgNvc3qYXgrkoipTEmtAVDSXfoG8lfpUxZPU5BZRM-CT6Zohu1QW6LnCtBLSNQ37Ypp2xyO"/><div class="hidden lg:flex flex-col text-left"><span class="font-label-caps text-label-caps text-text-muted leading-tight">HELLO</span><span class="font-label-md text-label-md text-on-surface font-medium">Sarah J.</span></div><span class="material-symbols-outlined text-[16px] text-on-surface-variant hidden lg:inline-block">expand_more</span></a></div></div><div class="bg-surface-card border-t border-border-subtle shadow-[0_1px_3px_0_rgba(15,23,42,0.02)]"><div class="max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between gap-space-lg h-11"><nav aria-label="Departments" class="flex items-center gap-space-lg text-nowrap overflow-x-auto" data-active-classes="text-primary font-semibold"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="product-details" href="#">Electronics</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="fashion" href="#">Fashion &amp; Apparel</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-living" href="#">Home &amp; Living</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="beauty" href="#">Beauty &amp; Personal Care</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="cart" href="#">My Cart</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="checkout" href="#">Checkout</a></nav><div aria-label="Breadcrumb" class="hidden md:flex items-center gap-space-xs font-body-sm text-body-sm text-text-muted shrink-0"><a class="hover:text-primary transition-colors flex items-center gap-space-2xs" data-path="home" href="#"><span class="material-symbols-outlined text-[15px]">home</span><span>Home</span></a><span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span><span class="text-on-surface font-label-md text-label-md">Shop</span></div></div></div></header><main class="w-full pt-[160px] bg-surface min-h-[calc(100vh-160px)]"><div class="flex flex-col w-full">
+<!-- Subtle decorative ambient glow backdrops -->
+<div class="relative w-full max-w-7xl mx-auto px-gutter-desktop py-space-xl overflow-hidden">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-feedback-success/10 via-primary/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-96 right-0 w-[420px] h-[420px] bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- Section 1: Hero Banner & Instant Delight Confirmation -->
+<section class="flex flex-col items-center text-center max-w-3xl mx-auto mb-space-2xl">
+<!-- Animated Success Ring Badge -->
+<div class="relative flex items-center justify-center mb-space-md">
+<div class="absolute inset-0 rounded-full bg-feedback-success/20 animate-ping opacity-75"></div>
+<div class="relative w-20 h-20 rounded-full bg-feedback-success flex items-center justify-center shadow-lg shadow-feedback-success/25 text-on-primary">
+<span class="material-symbols-outlined text-[42px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps uppercase tracking-wider mb-space-sm shadow-sm">
+<span class="w-2 h-2 rounded-full bg-feedback-success animate-pulse"></span>
+        Order Confirmed &amp; Verified
+      </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight mb-space-xs">
+        Thank You for Your Order, Sarah!
+      </h1>
+<p class="font-body-lg text-body-lg text-text-muted max-w-xl mx-auto mb-space-lg leading-relaxed">
+        Order <span class="font-semibold text-on-surface">#SE-892419</span> has been placed successfully. A digital confirmation receipt and real-time dispatch alerts have been routed to your channels.
+      </p>
+<!-- Quick Metadata Floating Strip -->
+<div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-space-sm p-space-sm rounded-xl bg-surface-card shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.04)]">
+<div class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-low text-left">
+<div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider block">Order Placed</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate block">Today, Oct 24, 2025</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-low text-left">
+<div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider block">Payment Settled</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate block">$397.09 (MC ••4242)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-low text-left">
+<div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-feedback-success shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider block">Guaranteed Arrival</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate block">Tomorrow, 2:00 PM</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Live Order Tracking Status Progress Bar -->
+<section class="w-full bg-surface-card rounded-xl p-space-lg md:p-space-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.04)] mb-space-xl">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-xs pb-space-lg">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Live Dispatch Pipeline</span>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-feedback-success/10 text-feedback-success font-label-caps text-label-caps font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-feedback-success animate-ping"></span> Live Sync
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-space-2xs">Estimated delivery fulfillment route via Express Courier</p>
+</div>
+<div class="text-right">
+<span class="font-label-caps text-label-caps text-text-muted uppercase">Courier Waybill</span>
+<p class="font-label-lg text-label-lg text-primary font-semibold tracking-wide">SPX-TRK-0094721</p>
+</div>
+</div>
+<!-- Stepper Component -->
+<div class="relative py-space-sm">
+<!-- Connecting Line Background -->
+<div class="hidden lg:block absolute top-[28px] left-[5%] right-[5%] h-1 bg-surface-container-high -z-0">
+<div class="h-full bg-gradient-to-r from-feedback-success via-feedback-success to-primary w-[52%] rounded-full transition-all duration-700"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md lg:gap-space-sm relative z-10">
+<!-- Stage 1 -->
+<div class="flex lg:flex-col items-center lg:text-center gap-space-md lg:gap-space-xs p-space-sm lg:p-0 rounded-lg bg-surface-container-low lg:bg-transparent">
+<div class="w-12 h-12 rounded-full bg-feedback-success text-on-primary flex items-center justify-center shadow-md shadow-feedback-success/20 shrink-0">
+<span class="material-symbols-outlined text-[22px]">check</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold block">1. Order Placed</span>
+<span class="font-body-sm text-body-sm text-feedback-success font-medium block">Completed - 10:42 AM</span>
+<span class="font-label-caps text-label-caps text-text-muted block">Direct Web Checkout</span>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="flex lg:flex-col items-center lg:text-center gap-space-md lg:gap-space-xs p-space-sm lg:p-0 rounded-lg bg-surface-container-low lg:bg-transparent">
+<div class="w-12 h-12 rounded-full bg-feedback-success text-on-primary flex items-center justify-center shadow-md shadow-feedback-success/20 shrink-0">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold block">2. Payment Settled</span>
+<span class="font-body-sm text-body-sm text-feedback-success font-medium block">Completed - 10:43 AM</span>
+<span class="font-label-caps text-label-caps text-text-muted block">Instant Auth 200 OK</span>
+</div>
+</div>
+<!-- Stage 3 (Active Pulse) -->
+<div class="flex lg:flex-col items-center lg:text-center gap-space-md lg:gap-space-xs p-space-sm lg:p-0 rounded-lg bg-primary-fixed/40 lg:bg-transparent">
+<div class="relative w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md shadow-primary-container/30 shrink-0">
+<div class="absolute inset-0 rounded-full bg-primary-container animate-ping opacity-60"></div>
+<span class="material-symbols-outlined text-[22px] animate-spin" style="animation-duration: 4s;">sync</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-primary font-bold block">3. Packing Items</span>
+<span class="font-body-sm text-body-sm text-primary font-semibold block">In Progress at Central Hub</span>
+<span class="font-label-caps text-label-caps text-text-muted block">Bin #D-40 • Bay 12</span>
+</div>
+</div>
+<!-- Stage 4 (Pending) -->
+<div class="flex lg:flex-col items-center lg:text-center gap-space-md lg:gap-space-xs p-space-sm lg:p-0 rounded-lg bg-surface-container-low lg:bg-transparent opacity-60">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">local_shipping</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-medium block">4. Out for Delivery</span>
+<span class="font-body-sm text-body-sm text-text-muted block">Pending Dispatch</span>
+<span class="font-label-caps text-label-caps text-text-muted block">Assigning Driver</span>
+</div>
+</div>
+<!-- Stage 5 (Delivered) -->
+<div class="flex lg:flex-col items-center lg:text-center gap-space-md lg:gap-space-xs p-space-sm lg:p-0 rounded-lg bg-surface-container-low lg:bg-transparent opacity-60">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">package_2</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-medium block">5. Delivered</span>
+<span class="font-body-sm text-body-sm text-text-muted block">Tomorrow, ~2:00 PM</span>
+<span class="font-label-caps text-label-caps text-text-muted block">Contactless Signature</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Notification Service Multi-Channel Alerts -->
+<section class="w-full bg-surface-card rounded-xl p-space-lg mb-space-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.04)]">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-lg">
+<!-- Notification Headline & Indicators -->
+<div class="flex-1 space-y-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">notifications_active</span>
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Real-Time Dispatch Updates Active</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Instant delivery telemetry delivered via WhatsApp &amp; SMS</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs pt-space-2xs">
+<span class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-feedback-success/10 text-feedback-success font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+              WhatsApp Live Feed Enabled
+            </span>
+<span class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-text-muted">sms</span>
+              SMS dispatched to +1 (555) 234-5678
+            </span>
+<span class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-text-muted">mark_email_read</span>
+              Receipt sent to s***h@domain.com
+            </span>
+</div>
+</div>
+<!-- Interactive WhatsApp Visual Card Preview -->
+<div class="w-full lg:w-[420px] rounded-xl bg-surface-container-low p-space-md shadow-inner">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-feedback-success flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-bold block leading-none">ShopEase Concierge</span>
+<span class="font-label-caps text-label-caps text-feedback-success leading-none">Official Verified Account</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted">Just now</span>
+</div>
+<div class="rounded-lg bg-surface-card p-space-sm shadow-sm space-y-space-xs">
+<p class="font-body-sm text-body-sm text-on-surface leading-snug">
+              👋 <strong class="font-semibold">Hello Sarah!</strong> Your order <strong class="font-semibold text-primary">#SE-892419</strong> is confirmed. You can track real-time dispatch progress here:
+            </p>
+<div class="p-space-xs rounded bg-surface-container flex items-center justify-between gap-space-xs">
+<span class="font-body-sm text-body-sm text-primary font-medium truncate">shopease.com/track/SE-892419</span>
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0">open_in_new</span>
+</div>
+<div class="flex items-center justify-end gap-1 text-feedback-success font-label-caps text-[10px]">
+<span>10:43 AM</span>
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Two-Column Order Details Breakdown -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl mb-space-2xl items-start">
+<!-- Left Column: Purchased Items & Financial Breakdown (7 cols) -->
+<div class="lg:col-span-7 space-y-space-lg">
+<!-- Itemised Products Container -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.04)]">
+<div class="flex items-center justify-between pb-space-md mb-space-md">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Items in Your Order (3)</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Fulfilled from Central Express Facility</p>
+</div>
+<span class="font-label-caps text-label-caps px-space-sm py-1 rounded bg-secondary-container text-on-secondary-fixed font-bold uppercase">Package 1 of 1</span>
+</div>
+<div class="space-y-space-md">
+<!-- Item 1 -->
+<div class="flex items-center gap-space-md p-space-sm rounded-lg hover:bg-surface-container-low transition-all">
+<div class="relative w-20 h-24 rounded-lg overflow-hidden bg-surface-container-high shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A sleek pair of matte black over-ear noise-cancelling premium wireless headphones isolated on a soft neutral studio background with gentle rim lighting and reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnYj87K75_YDOL5S0pEClkDWDgskvywMCnFwZG26dl_W_XrkiXsf_e3FuIR9DT7fmIxPOkldD1Tf5V3lhn_37HFdbofEzWDdyZZ5185QWXIhkUXOyxmJPmUABlEhvjV5lmgx8JIBcyVHFFO8CNSzOGiWau2fHh9b1h4ZgG6joTEIM6mOY_1fIFoQc8gDcNi6YQ82yT_mxnhfroNtKK0yaQtVGfChabqay7W4OsecsB"/>
+<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-caps text-[10px]">1x</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold tracking-wider">Audio &amp; Studio</span>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight mt-0.5">
+                  AeroSound Pro Wireless Headphones
+                </h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Color: Midnight Black • Active Noise Cancellation</p>
+<div class="flex items-center gap-space-sm mt-space-xs">
+<span class="font-label-caps text-label-caps text-feedback-success bg-feedback-success/10 px-space-xs py-0.5 rounded font-semibold">2-Year Warranty Included</span>
+<span class="font-label-caps text-label-caps text-text-muted">SKU: ASP-409-BLK</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-title-md text-title-md text-on-surface font-bold">$199.99</span>
+<span class="font-body-sm text-body-sm text-text-muted block line-through">$249.99</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-space-md p-space-sm rounded-lg hover:bg-surface-container-low transition-all">
+<div class="relative w-20 h-24 rounded-lg overflow-hidden bg-surface-container-high shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Modern compact pure white true wireless in-ear earbuds sitting in their magnetic charging capsule on a smooth aesthetic marble surface with soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3h37YrIn1kCM3MqVyCZS74ftD5hVjDV6dCGdPkPtjb2k8tzUicKpbZv5LA73-q6fth8tnfXQ8qi7GyYA91g_CIkjzQzHiGLdk-5h1pqhn98EiAYNA14DIc2M5ma1XjHfjxyZprwsDYwD3YG1O09H9yKpBi1dwgdNsdyOdjmfeHoRRF3MSTfi7H_C0XKn0oF8cIeYnPTWQguaQs_4baACB27WQMViy9zyZPyo7HGnX"/>
+<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-caps text-[10px]">2x</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold tracking-wider">Portable Sound</span>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight mt-0.5">
+                  SonicTune True Wireless Earbuds
+                </h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Color: Pure White • Quantity: 2 ($89.00 each)</p>
+<div class="flex items-center gap-space-sm mt-space-xs">
+<span class="font-label-caps text-label-caps text-feedback-success bg-feedback-success/10 px-space-xs py-0.5 rounded font-semibold">Free Gift Wrap</span>
+<span class="font-label-caps text-label-caps text-text-muted">SKU: ST-WHT-08</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-title-md text-title-md text-on-surface font-bold">$178.00</span>
+<span class="font-body-sm text-body-sm text-text-muted block">$89.00 ea</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-space-md p-space-sm rounded-lg hover:bg-surface-container-low transition-all">
+<div class="relative w-20 h-24 rounded-lg overflow-hidden bg-surface-container-high shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="High-density durable braided dark grey USB-C charging cable with anodized aluminum connectors neatly coiled over a minimalist tech desk background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjijfkgAJPJ2PKy1bIZDOVAiA4P_qenwMwXrJr2BtAg-EzmHkjhU7G2TKbjXYaQGVqzHIwS-MR0Og3jCW2ACPRCEEW-rClOe7VVHZLKZReJz9hAPF-2266nXhg3OpsM1JwKTfMj8-0J8-L1eWPcMW_wNEehhlubQzv7h_yAbiojiKfTkjyzE2SMGQWVefMjw2EmEF7_8C6N8PA-U0cZcaBsMwJ3aSTH_akyHRGmlAZ"/>
+<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-caps text-[10px]">1x</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold tracking-wider">Accessories</span>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight mt-0.5">
+                  100W Ultra-Fast Braided USB-C Cable
+                </h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Length: 2.0m • Reinforced Kevlar Core</p>
+<div class="flex items-center gap-space-sm mt-space-xs">
+<span class="font-label-caps text-label-caps text-text-muted">SKU: CB-100W-2M</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-title-md text-title-md text-on-surface font-bold">$18.50</span>
+<span class="font-body-sm text-body-sm text-text-muted block line-through">$24.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Totals Calculation Card -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.04)] space-y-space-sm">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold mb-space-sm">Payment Summary</h3>
+<div class="flex justify-between items-center font-body-md text-body-md text-text-muted">
+<span>Items Subtotal (3 items)</span>
+<span class="text-on-surface font-medium">$396.49</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-feedback-success">
+<span class="flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[16px]">local_offer</span>
+              Autumn Tech Discount (10%)
+            </span>
+<span class="font-semibold">-$39.65</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-text-muted">
+<span class="flex items-center gap-space-2xs">
+<span>Express Priority Shipping</span>
+<span class="font-label-caps text-label-caps bg-surface-container px-1.5 py-0.5 rounded text-on-surface-variant">Guaranteed Next-Day</span>
+</span>
+<span class="text-on-surface font-medium">$9.99</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-text-muted">
+<span>Estimated Sales Tax (Oregon 0% + Fed Surcharges)</span>
+<span class="text-on-surface font-medium">$30.26</span>
+</div>
+<div class="pt-space-md mt-space-md flex items-center justify-between bg-surface-container-low p-space-md rounded-xl">
+<div>
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider block">Grand Total Paid</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold leading-none">$397.09</span>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 text-feedback-success font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[18px]">verified</span> Fully Settled
+              </span>
+<span class="font-body-sm text-body-sm text-text-muted block">Includes all applicable tariffs</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Shipping, Payment & Support Assistance (5 cols) -->
+<div class="lg:col-span-5 space-y-space-lg">
+<!-- Delivery Details Card -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.04)]">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">location_on</span>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Delivery Address</h3>
+</div>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-feedback-success/10 text-feedback-success font-semibold">Verified</span>
+</div>
+<div class="space-y-space-2xs text-left">
+<p class="font-label-lg text-label-lg text-on-surface font-bold">Sarah Jenkins</p>
+<p class="font-body-md text-body-md text-text-muted leading-relaxed">
+              742 Evergreen Terrace<br/>
+              Springfield, OR 97477<br/>
+              United States
+            </p>
+<p class="font-body-sm text-body-sm text-on-surface pt-space-2xs flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-text-muted">call</span>
+              +1 (555) 234-5678
+            </p>
+</div>
+<div class="mt-space-md pt-space-md bg-surface-container-low p-space-sm rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px]">electric_bolt</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Express Guaranteed Delivery</span>
+<span class="font-body-sm text-body-sm text-text-muted block">Direct courier drop-off with contactless OTP handoff.</span>
+</div>
+</div>
+</div>
+<!-- Payment Authentication Details Card -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.04)]">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">lock</span>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Payment Details</h3>
+</div>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-semibold">Stripe Secure</span>
+</div>
+<div class="flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low mb-space-md">
+<div class="w-12 h-8 rounded bg-surface-card shadow-sm flex items-center justify-center font-bold text-on-surface text-[12px] tracking-tight">
+<span class="text-feedback-danger font-black">MC</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Mastercard ending in •••• 4242</p>
+<p class="font-body-sm text-body-sm text-text-muted">Processed with 3D-Secure 2.0 Auth</p>
+</div>
+</div>
+<div class="space-y-space-xs font-body-sm text-body-sm">
+<div class="flex justify-between py-1 text-text-muted">
+<span>Transaction Reference</span>
+<span class="font-label-md text-label-md text-on-surface font-mono">TXN_RZP_98412894</span>
+</div>
+<div class="flex justify-between py-1 text-text-muted">
+<span>Authorization Timestamp</span>
+<span class="font-label-md text-label-md text-on-surface">Oct 24, 2025 • 10:43:08 AM</span>
+</div>
+<div class="flex justify-between py-1 text-text-muted">
+<span>Invoicing Entity</span>
+<span class="font-label-md text-label-md text-on-surface">ShopEase Retail Inc. (US)</span>
+</div>
+</div>
+</div>
+<!-- 24/7 Dedicated Concierge Box -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.04)]">
+<div class="flex items-center gap-space-sm mb-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Need Help with Order?</h3>
+<p class="font-body-sm text-body-sm text-text-muted">Live commerce specialists are active right now</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-muted leading-relaxed mb-space-md">
+            Have questions about shipment redirection, package bundling, or item specifications? Connect in seconds.
+          </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<a class="flex items-center justify-center gap-space-xs px-space-md py-3 rounded-lg bg-feedback-success text-on-primary font-label-md text-label-md font-semibold hover:opacity-95 transition-all shadow-sm" href="https://wa.me/18004567890?text=Hi%20ShopEase%2C%20regarding%20order%20%23SE-892419" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Chat on WhatsApp</span>
+</a>
+<a class="flex items-center justify-center gap-space-xs px-space-md py-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary">headset_mic</span>
+<span>Support 24/7</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 5: Prominent Bottom Action Buttons Strip -->
+<section class="w-full bg-surface-card rounded-xl p-space-lg md:p-space-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.06),0_1px_2px_-1px_rgba(15,23,42,0.04)] mb-space-2xl">
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-center gap-space-md text-left">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[28px]">receipt_long</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Official Commercial Tax Invoice Ready</h4>
+<p class="font-body-sm text-body-sm text-text-muted">Download signed PDF proof of purchase with warranty slips included.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-md w-full md:w-auto justify-end">
+<!-- Primary CTA: Track Order -->
+<a class="flex-1 md:flex-initial inline-flex items-center justify-center gap-space-xs px-space-xl py-3.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold hover:bg-primary shadow-md shadow-primary-container/25 transition-all active:scale-[0.99]" href="#">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+<span>Track Your Order</span>
+</a>
+<!-- Secondary CTA: Download Invoice -->
+<button class="flex-1 md:flex-initial inline-flex items-center justify-center gap-space-xs px-space-lg py-3.5 rounded-lg bg-surface-card hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg font-semibold shadow-sm transition-all active:scale-[0.99]" id="download-btn" onclick="downloadInvoiceMock()" type="button">
+<span class="material-symbols-outlined text-[20px] text-text-muted" id="download-icon">download</span>
+<span id="download-text">Download Invoice (PDF)</span>
+</button>
+<!-- Tertiary CTA: Continue Shopping -->
+<a class="w-full md:w-auto inline-flex items-center justify-center gap-space-xs text-primary font-label-lg text-label-lg font-semibold hover:underline py-2" href="#">
+<span>Continue Shopping</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Section 6: Recommended Companions & Post-Purchase Delights -->
+<section class="w-full mb-space-2xl">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold tracking-wider">Curated For You</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Frequently Added With Your Gear</h2>
+</div>
+<a class="hidden sm:inline-flex items-center gap-1 font-label-md text-label-md text-primary font-semibold hover:underline" href="#">
+<span>View Catalog</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Upsell 1 -->
+<div class="group bg-surface-card rounded-xl p-space-md shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:shadow-[0_10px_15px_-3px_rgba(15,23,42,0.06)] transition-all flex flex-col justify-between">
+<div>
+<div class="relative w-full aspect-square rounded-lg bg-surface-container-low overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Hardshell travel carrying case for over-ear headphones with velvet interior and zip enclosure placed against clean studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCp1mzVhpGW2F_5Tcbj261IgA-IHRExeyRM5KnOIgduRYzXfc_ZTNGrFliDqjqNzGFD1Pdm4TDG_fJTruEgmsvoDU6K6iWEUdiyJ-JFoLygACAyPSzKY0IwMHT3G_VU-NkbrqiN_noN7B_Hxq7lH-xWSs8kJd-KA6QczL_7AnM4wgqK2jZBVyQ81tNbNyVQ5IO9Z6hRh13BOQqiJ9OkzHYUWzJej2tpRN0U83Wm3eb"/>
+<span class="absolute top-2 left-2 bg-surface-card text-on-surface font-label-caps text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">PROTECTION</span>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted">AeroSound Companion</span>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold truncate mt-0.5">Molded Eva Travel Hard Case</h4>
+<div class="flex items-center gap-1 text-feedback-success text-body-sm mt-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-medium text-on-surface">4.9</span>
+<span class="text-text-muted">(418)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm">
+<div>
+<span class="font-title-md text-title-md text-on-surface font-bold">$29.99</span>
+</div>
+<button class="w-9 h-9 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface-variant flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Upsell 2 -->
+<div class="group bg-surface-card rounded-xl p-space-md shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:shadow-[0_10px_15px_-3px_rgba(15,23,42,0.06)] transition-all flex flex-col justify-between">
+<div>
+<div class="relative w-full aspect-square rounded-lg bg-surface-container-low overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Aluminum headphone desktop stand in matte black with weighted silicone anti-slip base displayed on a clean modern designer table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF5eWK1w5pmMyH64ZJhIWDugiOD4-WyD9T0M_qfgvqH1c-97mv-PSJdZUtTXOH3FNlSg6UWW5i2J1otlMibvJNNMUZbzKwzUufADWn9AZCJitTq1AfkXkcYoMW5AU0Vme_HMpPUKGdoQbNFXH-vwgqz3XXD2agUFuckLH6lC-vc2bpDNtKve7sgZLsvIauCplNsDSjfnxwhcURWJ2XSMFFpEVwRMi0x9trQpMRuC_l"/>
+<span class="absolute top-2 left-2 bg-surface-card text-on-surface font-label-caps text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">DESK SETUP</span>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted">Workspace Accessory</span>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold truncate mt-0.5">Solid Aluminum Desk Stand</h4>
+<div class="flex items-center gap-1 text-feedback-success text-body-sm mt-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-medium text-on-surface">4.8</span>
+<span class="text-text-muted">(892)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm">
+<div>
+<span class="font-title-md text-title-md text-on-surface font-bold">$34.50</span>
+</div>
+<button class="w-9 h-9 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface-variant flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Upsell 3 -->
+<div class="group bg-surface-card rounded-xl p-space-md shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:shadow-[0_10px_15px_-3px_rgba(15,23,42,0.06)] transition-all flex flex-col justify-between">
+<div>
+<div class="relative w-full aspect-square rounded-lg bg-surface-container-low overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Compact dual-port 65W GaN wall charger plug in matte space gray with foldable prongs and dual USB-C ports." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN8Tds_Ee0osQtsFd7sQUpGnGGT65cwruLgDfZP4iGi_unGFxjc0AoqRUbzNp7El_nSNZ86fQxtcy1BPATCTYMo2YTnxW1Z5HIn2ktVUGVsSB4EwhFYqj7onpVV3pvRpAWrz8qDE3JcGvccJF5Sy_Th77h4wCURx9cigFT44Yusjmo84TJ5fXFmeaNT8dOm4dfwji8dyGnMXWgu2Mqr42K1k1L3b2outbKG3Npw0WN"/>
+<span class="absolute top-2 left-2 bg-feedback-success/20 text-feedback-success font-label-caps text-[10px] font-bold px-2 py-0.5 rounded">SAVE 20%</span>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted">Fast Power</span>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold truncate mt-0.5">65W Dual GaN Fast Charger</h4>
+<div class="flex items-center gap-1 text-feedback-success text-body-sm mt-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-medium text-on-surface">4.9</span>
+<span class="text-text-muted">(1,204)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm">
+<div>
+<span class="font-title-md text-title-md text-on-surface font-bold">$39.99</span>
+<span class="font-body-sm text-body-sm text-text-muted block line-through">$49.99</span>
+</div>
+<button class="w-9 h-9 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface-variant flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Upsell 4 -->
+<div class="group bg-surface-card rounded-xl p-space-md shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:shadow-[0_10px_15px_-3px_rgba(15,23,42,0.06)] transition-all flex flex-col justify-between">
+<div>
+<div class="relative w-full aspect-square rounded-lg bg-surface-container-low overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Microfiber premium electronic cleaning kit with precision brushes, stylus tool, and streak-free lens spray in a minimal case." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDORMVy2J3ibQcBuewH98QNErBywBlls5loEK0bS8oVAIU2csnblLFEiALtUDhX8KNvtnUwQe9ntxJRYctfTYxkLM8puDvMBu5qQA4rxBV6UUWF98DzBZ2xU5_ZaMulLal61lKYYdgY052D8dxqj6sTl_LNDjOlcUMdceZNSY2tl6KNOWAfh3hsWsGTzJsbXFyZJ8KgHmmU4PO5V4LfQrVmhjMcJ68KtCaRGfvleAFe"/>
+<span class="absolute top-2 left-2 bg-surface-card text-on-surface font-label-caps text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">MAINTENANCE</span>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted">Care Kit</span>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold truncate mt-0.5">Audiophile Precision Cleaning Kit</h4>
+<div class="flex items-center gap-1 text-feedback-success text-body-sm mt-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-medium text-on-surface">4.7</span>
+<span class="text-text-muted">(320)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm">
+<div>
+<span class="font-title-md text-title-md text-on-surface font-bold">$14.95</span>
+</div>
+<button class="w-9 h-9 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface-variant flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Interactive script for feedback micro-interactions -->
+<script>
+    function downloadInvoiceMock() {
+      const btn = document.getElementById('download-btn');
+      const text = document.getElementById('download-text');
+      const icon = document.getElementById('download-icon');
+      
+      if (!btn || !text || !icon) return;
+      
+      icon.innerText = 'progress_activity';
+      icon.classList.add('animate-spin');
+      text.innerText = 'Generating PDF...';
+      
+      setTimeout(() => {
+        icon.classList.remove('animate-spin');
+        icon.innerText = 'check_circle';
+        icon.classList.add('text-feedback-success');
+        text.innerText = 'Invoice Downloaded!';
+        
+        setTimeout(() => {
+          icon.innerText = 'download';
+          icon.classList.remove('text-feedback-success');
+          text.innerText = 'Download Invoice (PDF)';
+        }, 3000);
+      }, 1200);
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-border-subtle pt-space-3xl pb-space-xl text-on-surface"><div class="max-w-7xl mx-auto px-gutter-desktop"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-2xl pb-space-2xl"><div class="space-y-space-md"><div class="flex items-center gap-space-xs"><img alt="ShopEase Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCanZhqtzSHpdGcXu52CMpAua5IHZcSgNcP1D9IovrjbLS8aH8YVewLU8Hj44WMn295v2Q4OnQmJWNTkYcQe-b-U8fQqT09WVtw0rlH804diYMPxfj8BIGc2prYhjcYGOlB3btSSAaUsK3velDIMiyoHsuiSPdLW2ZKNGTbE3a5agZd6LHQEb63tC0nH1zMPqWd3LdcDfgffSDsz3jBYm2AUxN-6_XM7bMsc60EgeUh"/><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">ShopEase</span></div><p class="font-body-md text-body-md text-text-muted leading-relaxed">Your premier destination for frictionless online commerce. Discover curated collections, verified quality, and rapid global delivery right to your door.</p><div class="flex items-center gap-space-sm pt-space-xs"><a aria-label="Explore Twitter feed" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">alternate_email</span></a><a aria-label="Explore Instagram page" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">photo_camera</span></a><a aria-label="Explore Community channel" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">public</span></a><a aria-label="Explore Professional Network" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">work</span></a></div><div class="space-y-space-2xs pt-space-xs font-body-sm text-body-sm text-text-muted"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-primary">mail</span><span>support@shopease.com</span></div><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-primary">phone</span><span>+1 (800) 456-7890</span></div></div></div><div class="space-y-space-md"><h3 class="font-title-md text-title-md text-on-surface font-semibold">Quick Links</h3><ul class="space-y-space-sm font-body-md text-body-md text-text-muted"><li><a class="hover:text-primary transition-colors" data-path="about-us" href="#">About Us</a></li><li><a class="hover:text-primary transition-colors" data-path="cart" href="#">View Cart</a></li><li><a class="hover:text-primary transition-colors" data-path="checkout" href="#">Instant Checkout</a></li><li><a class="hover:text-primary transition-colors" data-path="store-locator" href="#">Store Locator</a></li><li><a class="hover:text-primary transition-colors" data-path="order-success" href="#">Order Status</a></li></ul></div><div class="space-y-space-md"><h3 class="font-title-md text-title-md text-on-surface font-semibold">Customer Care</h3><ul class="space-y-space-sm font-body-md text-body-md text-text-muted"><li><a class="hover:text-primary transition-colors" data-path="help-support" href="#">Help Center</a></li><li><a class="hover:text-primary transition-colors" data-path="track-order" href="#">Order Tracking</a></li><li><a class="hover:text-primary transition-colors" data-path="shipping-delivery" href="#">Shipping &amp; Delivery</a></li><li><a class="hover:text-primary transition-colors" data-path="returns-refunds" href="#">Returns &amp; Refunds</a></li><li><a class="hover:text-primary transition-colors" data-path="contact-us" href="#">Contact Support</a></li></ul></div><div class="space-y-space-md"><h3 class="font-title-md text-title-md text-on-surface font-semibold">Payment &amp; Security</h3><p class="font-body-md text-body-md text-text-muted">Transactions are secured with end-to-end encryption. We support Stripe, Razorpay, Visa, Mastercard, and Cash on Delivery.</p><div class="flex flex-wrap items-center gap-space-xs pt-space-xs"><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">VISA</span><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">MASTERCARD</span><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">STRIPE</span><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">RAZORPAY</span><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">COD</span></div><div class="pt-space-sm space-y-space-xs"><span class="font-label-md text-label-md text-on-surface font-semibold block">Stay Updated</span><div class="flex items-center gap-space-xs"><input class="w-full h-10 px-space-md rounded-lg bg-surface-container-low border border-border-subtle font-body-sm text-body-sm text-on-surface outline-none focus:border-primary" placeholder="Your email address" type="email"/><button class="h-10 px-space-md rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors shrink-0" type="button">Subscribe</button></div></div></div></div><div class="pt-space-xl border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-space-md text-text-muted font-body-sm text-body-sm"><p>© 2025 ShopEase Inc. All rights reserved.</p><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" data-path="cookie-settings" href="#">Cookie Settings</a></div></div></div></footer></body></html>

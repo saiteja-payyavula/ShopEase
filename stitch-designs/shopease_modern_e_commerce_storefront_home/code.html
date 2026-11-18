@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>ShopEase - Modern Commerce Platform</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-fixed-dim":"#bec6e0","surface-variant":"#e0e3e5","tertiary-fixed-dim":"#bcc7de","tertiary-fixed":"#d8e3fb","on-primary-fixed-variant":"#003ea8","on-surface-variant":"#434655","surface-tint":"#0053db","surface-container":"#eceef0","inverse-on-surface":"#eff1f3","on-primary":"#ffffff","border-subtle":"#E2E8F0","error":"#ba1a1a","on-background":"#191c1e","primary":"#004ac6","outline":"#737686","primary-container":"#2563eb","text-muted":"#64748B","surface-card":"#FFFFFF","secondary":"#565e74","surface-container-lowest":"#ffffff","surface-dim":"#d8dadc","on-tertiary-container":"#ecf1ff","on-secondary-container":"#5c647a","on-secondary-fixed":"#131b2e","feedback-success":"#16A34A","background":"#f7f9fb","surface":"#f7f9fb","primary-fixed":"#dbe1ff","outline-variant":"#c3c6d7","on-secondary-fixed-variant":"#3f465c","surface-container-low":"#f2f4f6","primary-fixed-dim":"#b4c5ff","surface-container-high":"#e6e8ea","feedback-danger":"#DC2626","on-tertiary-fixed":"#111c2d","inverse-surface":"#2d3133","focus-ring":"#93C5FD","tertiary":"#4b566a","on-tertiary":"#ffffff","error-container":"#ffdad6","on-primary-container":"#eeefff","tertiary-container":"#636e83","on-error":"#ffffff","surface-container-highest":"#e0e3e5","on-primary-fixed":"#00174b","inverse-primary":"#b4c5ff","on-surface":"#191c1e","secondary-container":"#dae2fd","on-secondary":"#ffffff","secondary-fixed":"#dae2fd","on-error-container":"#93000a","on-tertiary-fixed-variant":"#3c475a","surface-bright":"#f7f9fb"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{gutter:"1.5rem","space-xl":"2rem","space-2xl":"3rem","space-xs":"0.25rem","margin-tablet":"2rem","gutter-mobile":"0.75rem","space-2xs":"0.125rem","space-3xl":"4.5rem","margin-desktop":"3rem","space-md":"1rem","space-lg":"1.5rem",margin:"1rem","gutter-desktop":"2rem","space-sm":"0.5rem"},fontFamily:{"display-hero":["Plus Jakarta Sans"],"label-caps":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-md":["Inter"],"label-lg":["Inter"],"body-lg":["Inter"],"title-md":["Inter"],"display-hero-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-sm":["Inter"]},fontSize:{"display-hero":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",fontWeight:"600"}],"display-hero-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface-card shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="bg-surface-container-high text-on-surface-variant font-body-sm text-body-sm px-gutter-desktop"><div class="max-w-7xl mx-auto h-9 flex items-center justify-between"><div class="flex items-center gap-space-lg"><span class="flex items-center gap-space-xs font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] text-primary">local_shipping</span>Free shipping on orders over $50</span><span class="hidden sm:inline-block text-outline-variant">|</span><span class="hidden sm:flex items-center gap-space-xs font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] text-primary">headset_mic</span>24/7 Support</span></div><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-xs font-label-md text-label-md hover:text-on-surface transition-colors" data-path="track-order" href="#"><span class="material-symbols-outlined text-[16px]">route</span>Track Order</a><span class="text-outline-variant">|</span><div class="flex items-center gap-space-xs font-label-md text-label-md cursor-pointer hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">language</span><span>USD ($)</span><span class="material-symbols-outlined text-[14px]">expand_more</span></div></div></div></div><div class="h-20 max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md shrink-0"><img alt="ShopEase Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCanZhqtzSHpdGcXu52CMpAua5IHZcSgNcP1D9IovrjbLS8aH8YVewLU8Hj44WMn295v2Q4OnQmJWNTkYcQe-b-U8fQqT09WVtw0rlH804diYMPxfj8BIGc2prYhjcYGOlB3btSSAaUsK3velDIMiyoHsuiSPdLW2ZKNGTbE3a5agZd6LHQEb63tC0nH1zMPqWd3LdcDfgffSDsz3jBYm2AUxN-6_XM7bMsc60EgeUh"/><a class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold" data-path="home" href="#">ShopEase</a></div><div class="hidden md:flex flex-1 max-w-2xl items-center relative"><div class="w-full flex items-center rounded-xl bg-surface-container-low shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:shadow-[0_10px_15px_-3px_rgba(15,23,42,0.06)] transition-all overflow-hidden focus-within:ring-2 focus-within:ring-focus-ring"><button class="h-12 px-space-md bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-space-xs shrink-0 hover:bg-surface-container-high transition-colors" type="button"><span>All Categories</span><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></button><div class="h-6 w-[1px] bg-outline-variant shrink-0"></div><input class="w-full h-12 px-space-md bg-transparent text-on-surface font-body-md text-body-md placeholder:text-text-muted outline-none" placeholder="Search for products, brands and more..." type="text"/><button aria-label="Search" class="h-12 px-space-lg bg-primary-container text-on-primary hover:bg-primary transition-colors flex items-center justify-center shrink-0" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button></div></div><div class="flex items-center gap-space-md shrink-0"><a class="hidden xl:flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" data-path="help-support" href="#"><span class="material-symbols-outlined text-[20px]">help_outline</span><span>Help</span></a><a class="relative p-space-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[24px]">favorite</span><span class="absolute top-1 right-1 w-4 h-4 bg-feedback-danger text-on-primary font-label-caps text-[10px] leading-4 text-center rounded-full">3</span></a><a class="flex items-center gap-space-sm p-space-sm rounded-lg hover:bg-surface-container-low transition-colors" data-path="shopping-cart" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[24px] text-on-surface">shopping_bag</span><span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-on-primary font-label-caps text-[10px] leading-4 text-center rounded-full">2</span></div><div class="hidden sm:flex flex-col text-left"><span class="font-label-caps text-label-caps text-text-muted leading-tight">CART</span><span class="font-label-md text-label-md text-on-surface font-semibold">$124.50</span></div></a><div class="h-8 w-[1px] bg-border-subtle hidden sm:block"></div><a class="flex items-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container-low transition-colors" data-path="customer-account" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuvStFQRnam2a3DXqzaKtW0EzNHVtEdiH85cnU2UQVmCsBmM22kvENBm0-j_g6SrsRvFdB4qq6o13JyTkP5PS2PzvtqD1RPUNKLN9TgFLC0D0Zl_L5bKpgyoJ8xXOqakYc_HoVA8Kx7woaDHhZII7C_cvfDK3_9STvhWgNvc3qYXgrkoipTEmtAVDSXfoG8lfpUxZPU5BZRM-CT6Zohu1QW6LnCtBLSNQ37Ypp2xyO"/><div class="hidden lg:flex flex-col text-left"><span class="font-label-caps text-label-caps text-text-muted leading-tight">HELLO</span><span class="font-label-md text-label-md text-on-surface font-medium">Sarah J.</span></div><span class="material-symbols-outlined text-[16px] text-on-surface-variant hidden lg:inline-block">expand_more</span></a></div></div><div class="bg-surface-card border-t border-border-subtle shadow-[0_1px_3px_0_rgba(15,23,42,0.02)]"><div class="max-w-7xl mx-auto px-gutter-desktop flex items-center gap-space-lg h-11 overflow-x-auto"><button class="flex items-center gap-space-xs font-label-md text-label-md text-primary font-semibold shrink-0 hover:text-on-primary-fixed-variant transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">menu</span><span>All Departments</span><span class="material-symbols-outlined text-[16px]">expand_more</span></button><div class="h-5 w-[1px] bg-border-subtle shrink-0"></div><nav class="flex items-center gap-space-lg text-nowrap" data-active-classes="text-primary font-semibold"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="electronics" href="#">Electronics</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="fashion-apparel" href="#">Fashion &amp; Apparel</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-living" href="#">Home &amp; Living</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="beauty-personal-care" href="#">Beauty &amp; Personal Care</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="sports-outdoors" href="#">Sports &amp; Outdoors</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="books-stationery" href="#">Books &amp; Stationery</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-space-xs" data-path="deals-discounts" href="#"><span>Deals &amp; Discounts</span><span class="bg-error-container text-on-error-container font-label-caps text-[10px] px-1.5 py-0.5 rounded-full uppercase tracking-wider font-bold">Sale</span></a></nav></div></div></header><main class="w-full pt-[160px] bg-surface min-h-[calc(100vh-160px)]"><div class="flex flex-col w-full">
+<!-- 1. Hero Section with Prominent Promotional Banner -->
+<section class="max-w-7xl mx-auto px-gutter-desktop w-full pt-space-lg pb-space-2xl">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary-container via-primary to-on-primary-fixed-variant text-on-primary shadow-xl p-space-xl sm:p-space-2xl lg:p-space-3xl">
+<!-- Decorative Modern Geometric Light Accents -->
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-focus-ring/15 blur-3xl pointer-events-none"></div>
+<div class="absolute right-1/4 -bottom-20 w-80 h-80 rounded-full bg-secondary-container/10 blur-2xl pointer-events-none"></div>
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<div class="lg:col-span-7 space-y-space-md">
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-on-primary/15 backdrop-blur-md text-on-primary font-label-caps text-label-caps uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px] text-primary-fixed">electric_bolt</span>
+<span>Mid-Season Limited Event</span>
+</div>
+<h1 class="font-display-hero text-display-hero text-on-primary tracking-tight max-w-2xl">
+            Summer Tech &amp; Lifestyle Fest – Up to 45% Off
+          </h1>
+<p class="font-body-lg text-body-lg text-primary-fixed max-w-xl leading-relaxed">
+            Discover next-generation electronics, premium audio, and smart living essentials with instant delivery straight to your doorstep.
+          </p>
+<div class="pt-space-sm flex flex-wrap items-center gap-space-md">
+<a class="h-12 px-space-xl rounded-lg bg-surface-card text-primary font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-md hover:bg-surface-container-low transition-all active:scale-[0.99]" data-path="deals-discounts" href="#">
+<span>Shop Now</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="h-12 px-space-xl rounded-lg bg-on-primary/10 hover:bg-on-primary/20 backdrop-blur-md text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-xs transition-colors" data-path="electronics" href="#">
+<span>Explore Deals</span>
+<span class="material-symbols-outlined text-[18px]">north_east</span>
+</a>
+</div>
+<!-- Trust Badges Strip -->
+<div class="pt-space-lg grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="flex items-center gap-space-xs text-on-primary/90 font-label-md text-label-md">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">local_shipping</span>
+<span>Free 2-Day Delivery over $50</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-primary/90 font-label-md text-label-md">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">verified_user</span>
+<span>30-Day Money-Back Guarantee</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-primary/90 font-label-md text-label-md">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">support_agent</span>
+<span>24/7 Verified Live Support</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 relative flex justify-center">
+<div class="relative w-full max-w-md aspect-square rounded-xl overflow-hidden shadow-2xl bg-surface-container-lowest/10 backdrop-blur-sm">
+<img class="w-full h-full object-cover" data-alt="High-end sleek silver over-ear modern audio headphones resting on minimalist acrylic pedestal bathed in subtle cyan and royal blue dramatic ambient studio lighting with glossy reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3t8MWZghRmk5jWuI4cd5KhYETyJnfB3lFkZP8xfbvjRj69VdOcqrrfMcW2EWZkgibbQGQtSzU8eHN6V23Mf3t47x-d-WxZBtV6UNKms68pmQq_AQgtYW_j3fLEFYNQsiMDJPlEURyNHAP4TCqdTM_A_FsMT91kY6iXaiZEqhLl_cLePtNJZoP49yG5JKqdIyoZl4iXr1Kp-HSolVpGas0NN4L-booEbXlhrBPYVrE"/>
+<div class="absolute top-4 right-4 bg-surface-card text-on-surface px-space-md py-1.5 rounded-full shadow-md flex items-center gap-1 font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.9</span>
+<span class="text-text-muted">(1.2k+ reviews)</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 bg-inverse-surface/85 backdrop-blur-md p-space-md rounded-lg text-inverse-on-surface flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary-fixed block">Featured Hero Item</span>
+<span class="font-title-md text-title-md font-semibold">AuraPulse Pro Max</span>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-primary">$179.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Featured Categories Strip -->
+<section class="max-w-7xl mx-auto px-gutter-desktop w-full pb-space-2xl">
+<div class="flex items-end justify-between mb-space-lg">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest block font-bold">Curated Collections</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Shop by Category</h2>
+</div>
+<a class="flex items-center gap-space-xs font-label-lg text-label-lg text-primary hover:text-on-primary-fixed-variant transition-colors group" data-path="electronics" href="#">
+<span>Browse All Categories</span>
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-space-md">
+<!-- Cat 1 -->
+<a class="group flex flex-col items-center p-space-lg rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-all duration-200" data-path="electronics" href="#">
+<div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[30px]">headphones</span>
+</div>
+<span class="font-title-md text-title-md font-semibold text-center text-on-surface group-hover:text-primary transition-colors">Smartphones &amp; Audio</span>
+<span class="font-body-sm text-body-sm text-text-muted mt-space-xs">450+ Items</span>
+</a>
+<!-- Cat 2 -->
+<a class="group flex flex-col items-center p-space-lg rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-all duration-200" data-path="electronics" href="#">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-secondary mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[30px]">laptop_mac</span>
+</div>
+<span class="font-title-md text-title-md font-semibold text-center text-on-surface group-hover:text-primary transition-colors">Laptops &amp; Computers</span>
+<span class="font-body-sm text-body-sm text-text-muted mt-space-xs">320+ Items</span>
+</a>
+<!-- Cat 3 -->
+<a class="group flex flex-col items-center p-space-lg rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-all duration-200" data-path="fashion-apparel" href="#">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[30px]">apparel</span>
+</div>
+<span class="font-title-md text-title-md font-semibold text-center text-on-surface group-hover:text-primary transition-colors">Fashion &amp; Streetwear</span>
+<span class="font-body-sm text-body-sm text-text-muted mt-space-xs">850+ Items</span>
+</a>
+<!-- Cat 4 -->
+<a class="group flex flex-col items-center p-space-lg rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-all duration-200" data-path="home-living" href="#">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[30px]">home_iot_device</span>
+</div>
+<span class="font-title-md text-title-md font-semibold text-center text-on-surface group-hover:text-primary transition-colors">Smart Home &amp; Living</span>
+<span class="font-body-sm text-body-sm text-text-muted mt-space-xs">210+ Items</span>
+</a>
+<!-- Cat 5 -->
+<a class="group flex flex-col items-center p-space-lg rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-all duration-200" data-path="beauty-personal-care" href="#">
+<div class="w-16 h-16 rounded-full bg-error-container flex items-center justify-center text-error mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[30px]">spa</span>
+</div>
+<span class="font-title-md text-title-md font-semibold text-center text-on-surface group-hover:text-primary transition-colors">Beauty &amp; Wellness</span>
+<span class="font-body-sm text-body-sm text-text-muted mt-space-xs">390+ Items</span>
+</a>
+<!-- Cat 6 -->
+<a class="group flex flex-col items-center p-space-lg rounded-xl bg-surface-card shadow-sm hover:shadow-md transition-all duration-200" data-path="sports-outdoors" href="#">
+<div class="w-16 h-16 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed-variant mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[30px]">fitness_center</span>
+</div>
+<span class="font-title-md text-title-md font-semibold text-center text-on-surface group-hover:text-primary transition-colors">Fitness &amp; Outdoors</span>
+<span class="font-body-sm text-body-sm text-text-muted mt-space-xs">180+ Items</span>
+</a>
+</div>
+</section>
+<!-- 3. Flash Deals & Special Offers (Time-Limited) -->
+<section class="max-w-7xl mx-auto px-gutter-desktop w-full pb-space-2xl">
+<div class="bg-surface-card rounded-xl p-space-xl shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mb-space-xl">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-error-container text-feedback-danger flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">local_fire_department</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Flash Deals of the Day</h2>
+<p class="font-body-sm text-body-sm text-text-muted">High discount allocations updated every 24 hours</p>
+</div>
+</div>
+<!-- Live Countdown Timer -->
+<div class="flex items-center gap-space-xs bg-surface-container-high px-space-md py-space-xs rounded-full">
+<span class="material-symbols-outlined text-[18px] text-feedback-danger">schedule</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Ends in:</span>
+<span class="font-label-lg text-label-lg font-bold text-feedback-danger tracking-wide" id="countdown-clock">05h : 42m : 18s</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<!-- Deal Card 1 -->
+<div class="flex flex-col rounded-lg bg-surface-container-low p-space-md hover:shadow-md transition-all group">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-card mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Matte charcoal gray noise cancelling smart over-ear audio headphones on white studio background sharp focus commercial tech photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzBKtmD_KXhXsTNCt5HLeVFZomLwoeZnOtonz71M5ryHwt7B7ZL9QiQrVOUtcMo-ZjIbbnZFdVROoSxZoKG7l8qiSx318LZbEByDg-gyV4qwUoS4OikP6r9ICp328S0l-RoqGpfKG9eY4nDR503Qy_QQxanea1ixs-WcARI8txwt1UGVVaJRM8GGn1AblEYjPgJKqGpX_jvJlsX8k57vi6GKPX6IRcLVxvTjVS4Ii4"/>
+<span class="absolute top-2 left-2 bg-feedback-danger text-on-primary font-label-caps text-label-caps px-2 py-0.5 rounded-full">40% OFF</span>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.8</span>
+<span>(1,240)</span>
+</div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs">SonicPro Wireless ANC</h3>
+<div class="flex items-baseline gap-space-sm mb-space-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">$149.99</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$249.99</span>
+</div>
+<!-- Progress Bar -->
+<div class="space-y-1 mb-space-md">
+<div class="flex justify-between font-label-caps text-label-caps text-text-muted">
+<span>Sold: 68%</span>
+<span class="text-feedback-danger font-semibold">14 Left</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-feedback-danger rounded-full" style="width: 68%;"></div>
+</div>
+</div>
+<button class="w-full h-10 mt-auto rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs hover:bg-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+<!-- Deal Card 2 -->
+<div class="flex flex-col rounded-lg bg-surface-container-low p-space-md hover:shadow-md transition-all group">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-card mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Ultra-thin 4K HDR desktop OLED computer display monitor screen showing vivid landscape wallpaper on neat clean walnut wood desk setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ3KhJqOyeXk0jjqMnrYndWNeT3ul13G16anebU-akBWEMFe52VdtAdAJvUi4wNhColIF5LKzcM-5hwvwVwS_t-Z2012ybwzLIM35YNiOnKdLroVndLTRnDkYCc1fLUYV-Pm3pcKYgK3OvvkHMseB7JNa-0lNPm__0ZJqx8sZR_YdPyzD_mz3INqFYyG4xAJhFOCIwV6YUeVkVtVblBPJoYFMs-E73BRNXTLZOWIlw"/>
+<span class="absolute top-2 left-2 bg-feedback-danger text-on-primary font-label-caps text-label-caps px-2 py-0.5 rounded-full">25% OFF</span>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.9</span>
+<span>(840)</span>
+</div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs">UltraView 4K OLED Monitor 27"</h3>
+<div class="flex items-baseline gap-space-sm mb-space-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">$389.00</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$520.00</span>
+</div>
+<div class="space-y-1 mb-space-md">
+<div class="flex justify-between font-label-caps text-label-caps text-text-muted">
+<span>Sold: 82%</span>
+<span class="text-feedback-danger font-semibold">6 Left</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-feedback-danger rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<button class="w-full h-10 mt-auto rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs hover:bg-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+<!-- Deal Card 3 -->
+<div class="flex flex-col rounded-lg bg-surface-container-low p-space-md hover:shadow-md transition-all group">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-card mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High-tech modern aerospace smartwatch with black silicone strap displaying fitness heart rate graphics on neutral backdrop studio product photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgk8E73wuPxXbMr4zMpjQqCBAXr0JxMGLC1CqCB9PaiO36nrhBn5nJVkgisSjydh2k_JFrb00uOssXRqgySPXvY2JMrB_2Q4wseSCquavK7eyhnOD67NEzFv8wcW25rNR9JS79kLUXsIOK50sdjH2qY9Tf0L-0p4qNeoKHQimSoQNQr1PvfUlxAEQk4iwQoK-6X9QkDgVmAPSkjcVhWyYfdNT4wjreG38mHXYjEB9a"/>
+<span class="absolute top-2 left-2 bg-feedback-danger text-on-primary font-label-caps text-label-caps px-2 py-0.5 rounded-full">41% OFF</span>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.7</span>
+<span>(2,100)</span>
+</div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs">PulseFit Series 5 Smartwatch</h3>
+<div class="flex items-baseline gap-space-sm mb-space-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">$99.50</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$169.00</span>
+</div>
+<div class="space-y-1 mb-space-md">
+<div class="flex justify-between font-label-caps text-label-caps text-text-muted">
+<span>Sold: 54%</span>
+<span class="text-text-muted font-semibold">32 Left</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-feedback-danger rounded-full" style="width: 54%;"></div>
+</div>
+</div>
+<button class="w-full h-10 mt-auto rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs hover:bg-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+<!-- Deal Card 4 -->
+<div class="flex flex-col rounded-lg bg-surface-container-low p-space-md hover:shadow-md transition-all group">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-card mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Rugged cylindrical portable waterproof outdoor speaker with deep navy blue mesh fabric standing near gentle water droplets splashes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcX95a0A87VeXEh0BW8dDbuxhyexFXdo9ntg5tMovBeakCzsalx4iwcjEIqQJXssyBFjnHYFHS7ssUuPGlC_Xb72ZdpDNnlXBE7z8V8jEXP518LnmNeSeJADEAvtEd_d3x_U6d4jvkBqU4yhQEsDmDPjez4_5eN2AKtnamf2LbeCmUtu-5gFnfBpGL9R6d3RBj-eA7S12a1k7ooxNI0MLCPq0q_udzPxNsZmCyahuK"/>
+<span class="absolute top-2 left-2 bg-feedback-danger text-on-primary font-label-caps text-label-caps px-2 py-0.5 rounded-full">38% OFF</span>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.6</span>
+<span>(920)</span>
+</div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs">SoundSphere 360 Speaker</h3>
+<div class="flex items-baseline gap-space-sm mb-space-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">$49.00</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$79.99</span>
+</div>
+<div class="space-y-1 mb-space-md">
+<div class="flex justify-between font-label-caps text-label-caps text-text-muted">
+<span>Sold: 91%</span>
+<span class="text-feedback-danger font-semibold">4 Left</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-feedback-danger rounded-full" style="width: 91%;"></div>
+</div>
+</div>
+<button class="w-full h-10 mt-auto rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs hover:bg-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Trending & Best Seller Products Grid -->
+<section class="max-w-7xl mx-auto px-gutter-desktop w-full pb-space-2xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest block font-bold">Top Selected Merchandise</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Trending &amp; Best Sellers</h2>
+</div>
+<!-- Filter Tabs -->
+<div class="flex flex-wrap items-center gap-space-xs bg-surface-container-high p-1 rounded-xl">
+<button class="filter-tab px-space-md py-1.5 rounded-lg bg-surface-card text-primary font-label-md text-label-md shadow-sm font-semibold transition-all" type="button">All Products</button>
+<button class="filter-tab px-space-md py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-all" type="button">Top Electronics</button>
+<button class="filter-tab px-space-md py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-all" type="button">Bestselling Fashion</button>
+<button class="filter-tab px-space-md py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-all" type="button">Home Essentials</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<!-- Product 1 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Ergonomic minimalist matte black wireless mechanical keyboard with gentle white backlight glowing on solid light gray backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2DOptDTVAa0fWmTe3KVj1S63X1DQCmFLBYaIPjbTPfOTSJ2WcZq0E6pmNTGYLx_tc7M61CbBP9I9rfDtgJj5qoCnBDxH-_hd3YImgSSuzSC0ivnUZX70aub6xkogNQtSaWRN1Gcd3Uf4N7LAGkgelWkxqAaC_KLQ4vkNKU3_zjzIMdrpWeHmt4S2iYyo5EahM1oYBWnB4AO8U0XLZN0e4VNHexPqL0Y_DLr0tX06D"/>
+<span class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-caps text-label-caps px-2 py-0.5 rounded-full">SAVE 20%</span>
+<button aria-label="Toggle wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider mb-space-2xs">AeroTech</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs group-hover:text-primary transition-colors">KeyCraft Low-Profile Mechanical</h3>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.9</span>
+<span>(540 reviews)</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-on-surface">$119.00</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$149.00</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-feedback-success/15 text-feedback-success font-label-caps text-[10px] font-bold">In Stock</span>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist beige textured cotton heavy oversized hoodie displayed neatly folded on soft timber Scandinavian background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6CpXk-EvzG4sdcoJPDnTdF0uKWKSxfeYxC9h9m5N0z4skvgyGb6T0q-CSiRCeOSgR_rDxPpIPPCHY8mTp0NsvF9hk2MAI0OCO893ZzXHP1OAfS2Ij09O0qbxAjAKrV4vzbWvDEVwBJ4wWKRzT3dbKNwPAIiHaUWccjIV1075tFsfAVAyXktV2JcX9sH57b6aL7kfq4orB54zQE-YyxTvw9C1oiw_ylZimrIA15mL2"/>
+<span class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-caps text-label-caps px-2 py-0.5 rounded-full">SAVE 15%</span>
+<button aria-label="Toggle wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider mb-space-2xs">LuxeLine</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs group-hover:text-primary transition-colors">Organic French Terry Pullover</h3>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.8</span>
+<span>(380 reviews)</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-on-surface">$68.00</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$80.00</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-feedback-success/15 text-feedback-success font-label-caps text-[10px] font-bold">In Stock</span>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High precision matte white wireless studio mouse with textured metallic scroll wheel on bright white seamless studio table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKIrdSRRYQjmM0lXFgYPIBPZVLzlR_QT4yKbzpFXmVlCHgEBqhJRFRjHcUrd502gC-_kpwGB94xdanEOYdv1UIo-_Wp4AnaiMhNNtPexZBbdLZnbRY2PPLrnpzQRG2yoDT16SFWKA0fexTtXsge2_7hH_7lFu1ZEoka05aHYqv8OjVtKUt7pwTnvRM2vwazknuJOkOQcd8cTzVsU9m0p4kkmCJUXIsEZbUIArMM8yG"/>
+<span class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-caps text-label-caps px-2 py-0.5 rounded-full">SAVE 30%</span>
+<button aria-label="Toggle wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider mb-space-2xs">AeroTech</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs group-hover:text-primary transition-colors">GlidePoint Silent Studio Mouse</h3>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.7</span>
+<span>(1,120 reviews)</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-on-surface">$54.90</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$78.00</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-feedback-success/15 text-feedback-success font-label-caps text-[10px] font-bold">In Stock</span>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern ceramic ultrasonic aromatherapy aroma diffuser in warm off-white finish emitting subtle fine mist in a sunlit clean modern bedroom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVMAWycsU4Bpob_cI84tSy8lqylo3Av7jqMEYep_eafO8v1lps9G95oKy7HSM8K_h446F-5F3QW5BZ-CaHAvQScwryS9JBitEwrCEtqz9rU3Ns8gcuPgHG5ml3Gsapfy_RUG2BBAw_8mEuUWJwkeYfa4C_UHN90QgB2M7vAT_pc-o9qt0xhu9YgJ9_ulKsTo9wPlBKybLFrFiX3LirQqPw3XjcXaS0X3TQfKzjG44n"/>
+<span class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-caps text-label-caps px-2 py-0.5 rounded-full">SAVE 25%</span>
+<button aria-label="Toggle wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider mb-space-2xs">Zenith Living</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs group-hover:text-primary transition-colors">MistCalm Ceramic Smart Diffuser</h3>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.9</span>
+<span>(670 reviews)</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-on-surface">$42.00</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$56.00</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-feedback-success/15 text-feedback-success font-label-caps text-[10px] font-bold">In Stock</span>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Product 5 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Triple insulated stainless steel thermal drink bottle in matte deep forest green standing on dark slate stone tile with frosty condensation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_T-9Kr7Gg7CdTBxS4W9_V7jf24HxCAfeUd9nEdI6Sg84NuZfQCVQ38jf1jGdOJDGsLyEFCyXkyZ6wvQdg6pRkfMPvysb8bGWP9wLuLq4dyvtIDpW3eUiVFMd-bIlIzBo-43QW4wYTSXfqXaDloifKfJFvQA6HLQujy8vQM6eXwRafuNpqpzcAB96HRETHB0IKmqKVTwzAjxTrx_s2K4xQQk6gByTYUyur42VCGNOR"/>
+<span class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-caps text-label-caps px-2 py-0.5 rounded-full">SAVE 18%</span>
+<button aria-label="Toggle wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider mb-space-2xs">ApexGear</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs group-hover:text-primary transition-colors">HydroPeak 32oz Insulated Flask</h3>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.8</span>
+<span>(1,450 reviews)</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-on-surface">$32.50</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$39.99</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-feedback-success/15 text-feedback-success font-label-caps text-[10px] font-bold">In Stock</span>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Product 6 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Luxurious botanical anti-aging face serum glass dropper bottle with rich golden amber fluid against soft cream linen texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiRVFjexzgY3Z-nnsqGbaw2DWm6_RQAyV_hZJsP90zIfmOmCvvtLziU8G2IurIKXhLN1xuRAbAIWRA_YJsQbOgt7PuhYwUIwhqkPy4mCrQ-_RiEtoAuEKLPimQzqUt78QuJa-CTWV2mzjFxsDeSAEWcpOfm9jJpNF4sfBkx90S2WVMaIn3IwbN-nWl1vHhBldpR-FQsND3vlFmQMVjMdWvaxqD0fp6PcKZBScqNwkM"/>
+<span class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-caps text-label-caps px-2 py-0.5 rounded-full">SAVE 22%</span>
+<button aria-label="Toggle wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider mb-space-2xs">VelvetNaturals</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs group-hover:text-primary transition-colors">Radiance Elixir Vitamin C</h3>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.9</span>
+<span>(890 reviews)</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-on-surface">$48.00</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$62.00</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-feedback-success/15 text-feedback-success font-label-caps text-[10px] font-bold">In Stock</span>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Product 7 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Compact true wireless earbuds in smooth matte white charging case open showing glowing micro LEDs on brushed aluminium table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCifQ9vcRP1rc0xHmQDsDoyY_vXp4E9NeKZDec-tKjZJH9vxrqVN5egLJb8TwdlhkCvjbX4p4nYmMqlrwcc_fOiXJuDwhjn1XYZ6Ct04xdcRPKPDXEn6D6Hf7w0f0ZFlqMaEfhRw-pt4OX887188XXAPkcK4Luw2RRJ0YeSmWHgDkhtpCkIhUhwDhlofdfsM-aKfb9fjtZ9QsD7astKKdsu1Zh2-wuc-XyzLzH8B4bC"/>
+<span class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-caps text-label-caps px-2 py-0.5 rounded-full">SAVE 35%</span>
+<button aria-label="Toggle wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider mb-space-2xs">AeroTech</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs group-hover:text-primary transition-colors">AirBuds Neo Active Noise Control</h3>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.7</span>
+<span>(2,310 reviews)</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-on-surface">$79.00</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$120.00</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-feedback-success/15 text-feedback-success font-label-caps text-[10px] font-bold">In Stock</span>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Product 8 -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist structured black leather laptop travel backpack standing upright on modern polished concrete architectural floor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARdeRUYDiHCC6D2xDQnuaGHV4u3gwZM8cjBWTUHk5SHbQ3E4r4cjYrw3QG7aDt4zo-PFIHqE2MreDjnnBaTA84CDg7R3lcr_k1LT-FHtl7DVnesKMGSf55ORqGTt-KIWM-qbrB4MtcdUfTbvx10BMZUHBXXp9YY_ytZ6IiM4DSdSzjSxQcfXxxhZjVUx2Fs6S6YSGhrUnAib2CSxGe2r9cYE0-BNi-6fxlbo3cA6NT"/>
+<span class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-caps text-label-caps px-2 py-0.5 rounded-full">SAVE 15%</span>
+<button aria-label="Toggle wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-card/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-text-muted hover:text-feedback-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted uppercase tracking-wider mb-space-2xs">LuxeLine</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface line-clamp-1 mb-space-xs group-hover:text-primary transition-colors">Commuter Pro City Daypack 22L</h3>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-text-muted mb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.9</span>
+<span>(760 reviews)</span>
+</div>
+<div class="flex items-center justify-between mt-auto pt-space-xs">
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-on-surface">$109.99</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$129.99</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-feedback-success/15 text-feedback-success font-label-caps text-[10px] font-bold">In Stock</span>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Value Propositions / Brand Perks Bar -->
+<section class="max-w-7xl mx-auto px-gutter-desktop w-full pb-space-2xl">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Perk 1 -->
+<div class="bg-surface-card rounded-xl p-space-lg flex items-start gap-space-md shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[26px]">rocket_launch</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">Express Shipping</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-space-2xs leading-snug">Nationwide rapid transit delivered directly within 24-48 hours.</p>
+</div>
+</div>
+<!-- Perk 2 -->
+<div class="bg-surface-card rounded-xl p-space-lg flex items-start gap-space-md shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-feedback-success/15 flex items-center justify-center text-feedback-success shrink-0">
+<span class="material-symbols-outlined text-[26px]">format_image_left</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">100% Secure Payments</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-space-2xs leading-snug">Encrypted checkout supporting Cards, UPI, Netbanking &amp; COD.</p>
+</div>
+</div>
+<!-- Perk 3 -->
+<div class="bg-surface-card rounded-xl p-space-lg flex items-start gap-space-md shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[26px]">notifications_active</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">Live Status Updates</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-space-2xs leading-snug">Instant SMS &amp; WhatsApp notifications at every delivery milestone.</p>
+</div>
+</div>
+<!-- Perk 4 -->
+<div class="bg-surface-card rounded-xl p-space-lg flex items-start gap-space-md shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[26px]">published_with_changes</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">Hassle-Free 7-Day Returns</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-space-2xs leading-snug">Immediate doorstep pickup with swift no-questions refund processing.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Verified Customer Reviews Grid -->
+<section class="max-w-7xl mx-auto px-gutter-desktop w-full pb-space-2xl">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md mb-space-xl">
+<div>
+<div class="flex items-center gap-space-xs mb-space-2xs">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-caps text-label-caps bg-primary-fixed text-primary px-2 py-0.5 rounded-full font-bold">4.9 / 5 Overall</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Loved by Over 50,000+ Happy Shoppers</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted max-w-xs text-left sm:text-right">Real feedback from verified purchasers worldwide</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Review 1 -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">2 days ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-space-lg">
+            “Ordered the SonicPro ANC headphones on Tuesday evening and they were on my desk Thursday morning. Pristine packaging with tamper-proof sealing. The audio profile is astounding!”
+          </p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm border-t border-border-subtle">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait photo of a young professional woman with warm smiling expression in clean bright modern natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1UxfXwJWpKQ_DIUuMBvuGFfOZ--jY7NN4vmdKJ40YqQd2gkGiSc0TLK9VYTj3WCxbkKwEIrecVjq71KOvYqUkVr1n9AMFrhwbT3OYsxJILWUFjEG5224-81g1OzjELWub_oUwRze1l0-tWMvqhModGl9C1ip6nqQ1Jj93jEf83Wg4yYDDWgy9A98sEAnFxm8ir2DBRrM0TZpbYcZ23FSAAkGp6TrSphljdyJ33f0C"/>
+<div>
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Elena Rostova</span>
+<span class="material-symbols-outlined text-feedback-success text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">Verified Buyer • New York</span>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">1 week ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-space-lg">
+            “ShopEase makes product discovery actually enjoyable without popup clutter. The 4K monitor was packaged with heavy corner buffers and arrived completely flawless. Customer service answered my cable query in 2 minutes.”
+          </p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm border-t border-border-subtle">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait photo of a man in casual dark blue shirt smiling outdoors with soft blurred urban greenery background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2IHz92MC8yUHxA89bYxNPgaVqxgBfgWkv69QBGbM05jTeS9wUKdIwl5-PI0wVFP4R0ePJwvl-PO8SVqk-v1ikoWHqG_J0AqGVTukGOh4bjCFfb3TR5WnrvZ7gXORYowd6LPoMKilCuTO-aUZOnOT7-i8Lj5OqfFxNq0YbjiNXhkapYlDpCSQPF7lfaHF62VjDQ2e0uJ80iVYwFF3OAWtkhFnLMLJAo5xvsa4RCtt-"/>
+<div>
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Marcus Vance</span>
+<span class="material-symbols-outlined text-feedback-success text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">Verified Buyer • Seattle</span>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-card rounded-xl p-space-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">3 days ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-space-lg">
+            “The live status tracking via WhatsApp is game-changing. I knew the precise delivery window to the hour. Everything from the French Terry hoodie to the ceramic diffuser exceeded my expectations.”
+          </p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm border-t border-border-subtle">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Close-up portrait of a woman wearing modern minimal eyewear smiling against bright architectural studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWGkDrk0Qd4B1zMsGp8hjO-hVYQL1B2JSGjo6707AOfCr-3dj_WYBoU5Dg08UBu-6fEQuEhWhrG6L6tD178BGz2Hcu9MnGebRvZBs44F-4hKrFnYDJQgaK-Q1ThZIRQt1nQHMW73Q9jn9APGGepD4k4AyWmRSMOR3uYJ7rhwSdXa7QWBaS1gO4Zv0eInsyWiylD5OB15dBBo7vM6PxOcOs7uhkkYAiHaXqGsOm6Yly"/>
+<div>
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Devi Patel</span>
+<span class="material-symbols-outlined text-feedback-success text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">Verified Buyer • Austin</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Newsletter / App Download Banner -->
+<section class="max-w-7xl mx-auto px-gutter-desktop w-full pb-space-3xl">
+<div class="relative overflow-hidden rounded-xl bg-inverse-surface text-inverse-on-surface p-space-xl sm:p-space-2xl lg:p-space-3xl shadow-xl">
+<!-- Glow ambient background -->
+<div class="absolute -left-16 -bottom-16 w-80 h-80 rounded-full bg-primary-container/20 blur-3xl pointer-events-none"></div>
+<div class="absolute right-0 top-0 w-96 h-96 rounded-full bg-focus-ring/10 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<div class="lg:col-span-7 space-y-space-md">
+<span class="font-label-caps text-label-caps text-primary-fixed uppercase tracking-widest font-bold">Exclusive Privilege</span>
+<h2 class="font-display-hero-mobile sm:font-display-hero text-display-hero-mobile sm:text-display-hero text-on-primary tracking-tight">
+            Get 15% Off Your First Order
+          </h2>
+<p class="font-body-lg text-body-lg text-outline-variant max-w-xl">
+            Join 120,000+ newsletter subscribers. Receive early access drops, secret weekend vouchers, and personalized lifestyle recommendations.
+          </p>
+<!-- Subscription Input Form -->
+<div class="flex flex-col sm:flex-row items-center gap-space-xs max-w-md pt-space-xs">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-3.5 text-[20px] text-text-muted">mail</span>
+<input class="w-full h-12 pl-11 pr-space-md rounded-lg bg-surface-card text-on-surface font-body-md text-body-md placeholder:text-text-muted outline-none focus:ring-2 focus:ring-focus-ring" placeholder="Enter your best email address..." type="email"/>
+</div>
+<button class="w-full sm:w-auto h-12 px-space-xl rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors shrink-0" type="button">
+              Subscribe
+            </button>
+</div>
+<span class="font-body-sm text-body-sm text-outline-variant block">Zero spam. Unsubscribe in one click whenever you choose.</span>
+</div>
+<!-- Mobile App Promo -->
+<div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-center pt-space-lg lg:pt-0">
+<div class="bg-surface-container/10 border-none backdrop-blur-md p-space-lg rounded-xl max-w-sm w-full space-y-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[28px] text-primary-fixed">smartphone</span>
+<div>
+<span class="font-title-md text-title-md font-semibold text-on-primary block">ShopEase Everywhere</span>
+<span class="font-body-sm text-body-sm text-outline-variant">Native iOS &amp; Android Apps</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-outline-variant">Enjoy 1-tap fast checkout, live map order tracking, and exclusive app-only flash deals.</p>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 h-11 px-space-sm rounded-lg bg-surface-card text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center gap-space-xs font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>App Store</span>
+</a>
+<a class="flex-1 h-11 px-space-sm rounded-lg bg-surface-card text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center gap-space-xs font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[18px]">shop</span>
+<span>Google Play</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Logic for Countdown and Filter Chips -->
+<script>
+    (function initHomePage() {
+      // Countdown Timer Logic
+      const countdownElem = document.getElementById('countdown-clock');
+      let totalSeconds = (5 * 3600) + (42 * 60) + 18;
+
+      setInterval(() => {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          const hrs = Math.floor(totalSeconds / 3600);
+          const mins = Math.floor((totalSeconds % 3600) / 60);
+          const secs = totalSeconds % 60;
+          if (countdownElem) {
+            countdownElem.textContent = 
+              String(hrs).padStart(2, '0') + 'h : ' + 
+              String(mins).padStart(2, '0') + 'm : ' + 
+              String(secs).padStart(2, '0') + 's';
+          }
+        }
+      }, 1000);
+
+      // Filter Tabs Switching Micro-interaction
+      const filterButtons = document.querySelectorAll('.filter-tab');
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-surface-card', 'text-primary', 'shadow-sm', 'font-semibold');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface-card', 'text-primary', 'shadow-sm', 'font-semibold');
+          btn.classList.remove('text-on-surface-variant');
+        });
+      });
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-border-subtle pt-space-3xl pb-space-xl text-on-surface"><div class="max-w-7xl mx-auto px-gutter-desktop"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-2xl pb-space-2xl"><div class="space-y-space-md"><div class="flex items-center gap-space-xs"><img alt="ShopEase Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCanZhqtzSHpdGcXu52CMpAua5IHZcSgNcP1D9IovrjbLS8aH8YVewLU8Hj44WMn295v2Q4OnQmJWNTkYcQe-b-U8fQqT09WVtw0rlH804diYMPxfj8BIGc2prYhjcYGOlB3btSSAaUsK3velDIMiyoHsuiSPdLW2ZKNGTbE3a5agZd6LHQEb63tC0nH1zMPqWd3LdcDfgffSDsz3jBYm2AUxN-6_XM7bMsc60EgeUh"/><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">ShopEase</span></div><p class="font-body-md text-body-md text-text-muted leading-relaxed">Your premier destination for frictionless online commerce. Discover curated collections, verified quality, and rapid global delivery right to your door.</p><div class="flex items-center gap-space-sm pt-space-xs"><a aria-label="Explore Twitter feed" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">alternate_email</span></a><a aria-label="Explore Instagram page" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">photo_camera</span></a><a aria-label="Explore Community channel" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">public</span></a><a aria-label="Explore Professional Network" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">work</span></a></div><div class="space-y-space-2xs pt-space-xs font-body-sm text-body-sm text-text-muted"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-primary">mail</span><span>support@shopease.com</span></div><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-primary">phone</span><span>+1 (800) 456-7890</span></div></div></div><div class="space-y-space-md"><h3 class="font-title-md text-title-md text-on-surface font-semibold">Quick Links</h3><ul class="space-y-space-sm font-body-md text-body-md text-text-muted"><li><a class="hover:text-primary transition-colors" data-path="about-us" href="#">About Us</a></li><li><a class="hover:text-primary transition-colors" data-path="careers" href="#">Careers</a></li><li><a class="hover:text-primary transition-colors" data-path="store-locator" href="#">Store Locator</a></li><li><a class="hover:text-primary transition-colors" data-path="press" href="#">Press &amp; Media</a></li><li><a class="hover:text-primary transition-colors" data-path="blog" href="#">Official Blog</a></li></ul></div><div class="space-y-space-md"><h3 class="font-title-md text-title-md text-on-surface font-semibold">Customer Care</h3><ul class="space-y-space-sm font-body-md text-body-md text-text-muted"><li><a class="hover:text-primary transition-colors" data-path="help-support" href="#">Help Center</a></li><li><a class="hover:text-primary transition-colors" data-path="track-order" href="#">Order Tracking</a></li><li><a class="hover:text-primary transition-colors" data-path="shipping-delivery" href="#">Shipping &amp; Delivery</a></li><li><a class="hover:text-primary transition-colors" data-path="returns-refunds" href="#">Returns &amp; Refunds</a></li><li><a class="hover:text-primary transition-colors" data-path="contact-us" href="#">Contact Support</a></li></ul></div><div class="space-y-space-md"><h3 class="font-title-md text-title-md text-on-surface font-semibold">Payment &amp; Security</h3><p class="font-body-md text-body-md text-text-muted">Transactions are secured with end-to-end encryption. We support Stripe, Razorpay, Visa, Mastercard, and Cash on Delivery.</p><div class="flex flex-wrap items-center gap-space-xs pt-space-xs"><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">VISA</span><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">MASTERCARD</span><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">STRIPE</span><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">RAZORPAY</span><span class="px-space-sm py-1 bg-surface-container rounded font-label-caps text-label-caps text-on-surface-variant font-semibold">COD</span></div><div class="pt-space-sm space-y-space-xs"><span class="font-label-md text-label-md text-on-surface font-semibold block">Stay Updated</span><div class="flex items-center gap-space-xs"><input class="w-full h-10 px-space-md rounded-lg bg-surface-container-low border border-border-subtle font-body-sm text-body-sm text-on-surface outline-none focus:border-primary" placeholder="Your email address" type="email"/><button class="h-10 px-space-md rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors shrink-0" type="button">Subscribe</button></div></div></div></div><div class="pt-space-xl border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-space-md text-text-muted font-body-sm text-body-sm"><p>© 2025 ShopEase Inc. All rights reserved.</p><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" data-path="cookie-settings" href="#">Cookie Settings</a></div></div></div></footer></body></html>
