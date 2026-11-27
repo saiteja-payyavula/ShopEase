@@ -6,6 +6,7 @@ import { useCart } from "../cart/cart-provider";
 import { ProductCard } from "../products/product-card";
 import type { ListingProduct } from "../products/product-data";
 import { StorefrontIcon } from "../storefront-icons";
+import { isFeatureEnabled } from "../../lib/storefront-features";
 
 function ProductSection({
   title,
@@ -30,32 +31,44 @@ function ProductSection({
 }) {
   return (
     <section className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-      <div className="mb-6">
+      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          {eyebrow && (
+            <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+              {eyebrow}
+            </span>
+          )}
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {title}
+          </h2>
+          {notice && (
+            <p
+              aria-live={noticeIsError ? "assertive" : "polite"}
+              className={`mt-2 text-sm ${
+                noticeIsError ? "text-feedback-danger" : "text-feedback-success"
+              }`}
+              role={noticeIsError ? "alert" : "status"}
+            >
+              {notice}
+            </p>
+          )}
+        </div>
         {eyebrow && (
-          <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
-            {eyebrow}
-          </span>
-        )}
-        <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[28px]">
-          {title}
-        </h2>
-        {notice && (
-          <p
-            aria-live={noticeIsError ? "assertive" : "polite"}
-            className={`mt-2 text-sm ${
-              noticeIsError ? "text-feedback-danger" : "text-feedback-success"
-            }`}
-            role={noticeIsError ? "alert" : "status"}
+          <Link
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-hover shrink-0"
+            href="/products"
+            prefetch={false}
           >
-            {notice}
-          </p>
+            View All
+            <StorefrontIcon className="size-4" name="arrow-right" />
+          </Link>
         )}
       </div>
 
       {isLoading ? (
         <div
           aria-busy="true"
-          className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
+          className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4"
           role="status"
         >
           {Array.from({ length: 4 }, (_, index) => (
@@ -72,7 +85,7 @@ function ProductSection({
             {error}
           </p>
           <button
-            className="mt-3 inline-flex items-center gap-2 rounded-lg bg-primary-container px-4 py-2 text-sm font-semibold text-white hover:bg-primary"
+            className="mt-3 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
             onClick={onRetry}
             type="button"
           >
@@ -85,7 +98,7 @@ function ProductSection({
           No products are available in this section right now.
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard
               key={product.id}
@@ -98,6 +111,8 @@ function ProductSection({
     </section>
   );
 }
+
+import Link from "next/link";
 
 export function HomeCatalogSections() {
   const [products, setProducts] = useState<ListingProduct[]>([]);
@@ -169,15 +184,18 @@ export function HomeCatalogSections() {
         products={featured}
         title="Featured Products"
       />
-      <ProductSection
-        error={error}
-        isLoading={isLoading}
-        notice=""
-        onAddToCart={addToCart}
-        onRetry={retry}
-        products={deals}
-        title="Flash Deals of the Day"
-      />
+      {isFeatureEnabled("flashDeals") && (
+        <ProductSection
+          eyebrow="Limited Time Offer"
+          error={error}
+          isLoading={isLoading}
+          notice=""
+          onAddToCart={addToCart}
+          onRetry={retry}
+          products={deals}
+          title="Flash Deals of the Day"
+        />
+      )}
       <ProductSection
         eyebrow="Top Selected Merchandise"
         error={error}

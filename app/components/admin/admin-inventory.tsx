@@ -230,7 +230,7 @@ export function AdminInventory() {
                       product.stock <= ADMIN_LOW_STOCK_THRESHOLD;
                     return (
                       <tr
-                        className={lowStock ? "bg-amber-50/50" : ""}
+                        className={lowStock ? "bg-primary-light/30" : ""}
                         key={product.id}
                       >
                         <td className="py-3 pr-4">
@@ -250,7 +250,7 @@ export function AdminInventory() {
                               product.stock === 0
                                 ? "bg-feedback-danger/10 text-feedback-danger"
                                 : lowStock
-                                  ? "bg-amber-100 text-amber-900"
+                                  ? "bg-primary-light text-primary"
                                   : "bg-feedback-success/10 text-feedback-success"
                             }`}
                           >

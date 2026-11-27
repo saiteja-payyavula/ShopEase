@@ -204,7 +204,7 @@ export function CartPage() {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8">
         {cartError && (
           <p
-            className="mb-5 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            className="mb-5 rounded-xl bg-feedback-danger/10 px-4 py-3 text-sm text-feedback-danger"
             role="alert"
           >
             {cartError}

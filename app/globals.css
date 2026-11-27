@@ -2,26 +2,31 @@
 
 :root {
   color-scheme: light;
-  --background: #f7f9fb;
-  --foreground: #191c1e;
-  --surface: #f7f9fb;
+  --background: #f7f8f6;
+  --foreground: #171c19;
+  --surface: #f7f8f6;
   --surface-card: #ffffff;
-  --surface-container: #eceef0;
-  --surface-container-low: #f2f4f6;
-  --surface-container-high: #e6e8ea;
-  --primary: #004ac6;
-  --primary-container: #2563eb;
-  --primary-fixed: #dbe1ff;
+  --surface-container: #eef1ed;
+  --surface-container-low: #f3f5f2;
+  --surface-container-high: #e5e8e3;
+  --primary: #14532d;
+  --primary-hover: #0f3d24;
+  --primary-light: #dcfce7;
+  --primary-container: #14532d;
+  --primary-fixed: #dcfce7;
   --on-primary: #ffffff;
-  --secondary: #565e74;
-  --secondary-container: #dae2fd;
-  --tertiary: #4b566a;
-  --on-surface-variant: #434655;
-  --text-muted: #64748b;
-  --border-subtle: #e2e8f0;
-  --focus-ring: #93c5fd;
+  --secondary: #6b7280;
+  --secondary-container: #eef1ed;
+  --tertiary: #5a615c;
+  --on-surface-variant: #4a504b;
+  --text-muted: #9ca3af;
+  --border-subtle: #e5e7e3;
+  --border-strong: #d4d7d1;
+  --focus-ring: #86a98f;
   --feedback-success: #16a34a;
+  --feedback-warning: #d69a36;
   --feedback-danger: #dc2626;
+  --feedback-info: #4777a8;
 }
 
 @theme inline {
@@ -33,6 +38,8 @@
   --color-surface-container-low: var(--surface-container-low);
   --color-surface-container-high: var(--surface-container-high);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
   --color-primary-container: var(--primary-container);
   --color-primary-fixed: var(--primary-fixed);
   --color-on-primary: var(--on-primary);
@@ -42,14 +49,19 @@
   --color-on-surface-variant: var(--on-surface-variant);
   --color-text-muted: var(--text-muted);
   --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
   --color-focus-ring: var(--focus-ring);
   --color-feedback-success: var(--feedback-success);
+  --color-feedback-warning: var(--feedback-warning);
   --color-feedback-danger: var(--feedback-danger);
+  --color-feedback-info: var(--feedback-info);
   --font-sans: var(--font-inter);
   --font-display: var(--font-plus-jakarta-sans);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -74,10 +86,13 @@ h4,
 h5,
 h6 {
   font-family: var(--font-plus-jakarta-sans), sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
-  background: var(--primary-fixed);
+  background: var(--primary-light);
   color: var(--foreground);
 }
 

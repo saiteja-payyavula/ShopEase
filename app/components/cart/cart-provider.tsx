@@ -80,6 +80,7 @@ type CartContextValue = {
   setSavedForLater: (itemId: string, saved: boolean) => Promise<void>;
   removeItem: (itemId: string) => Promise<void>;
   refreshCart: () => Promise<boolean>;
+  clearCart: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -401,6 +402,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [replaceItems, user],
   );
 
+  const clearCart = useCallback(() => {
+    replaceItems([]);
+    setCartError(null);
+  }, [replaceItems]);
+
   const visibleItems = useMemo(
     () => (itemsOwnerId === currentUserId ? items : []),
     [currentUserId, items, itemsOwnerId],
@@ -428,6 +434,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setSavedForLater,
       removeItem,
       refreshCart,
+      clearCart,
     }),
     [
       visibleItems,
@@ -439,6 +446,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setSavedForLater,
       removeItem,
       refreshCart,
+      clearCart,
     ],
   );
 

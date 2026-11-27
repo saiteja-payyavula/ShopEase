@@ -16,7 +16,7 @@ export function AccountHeaderLink() {
   return (
     <Link
       aria-label={label}
-      className="flex size-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-primary sm:w-auto sm:gap-2 sm:px-2"
+      className="flex size-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary sm:w-auto sm:gap-2 sm:px-3"
       href={user ? "/account" : "/login"}
       prefetch={false}
     >

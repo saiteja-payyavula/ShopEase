@@ -61,18 +61,18 @@ export function AdminMetricCard({
   label,
   value,
   detail,
-  tone = "blue",
+  tone = "primary",
 }: {
   label: string;
   value: string;
   detail: string;
-  tone?: "blue" | "green" | "amber" | "violet";
+  tone?: "primary" | "success" | "warning" | "danger";
 }) {
   const tones = {
-    blue: "bg-blue-50 text-blue-700",
-    green: "bg-emerald-50 text-emerald-700",
-    amber: "bg-amber-50 text-amber-800",
-    violet: "bg-violet-50 text-violet-700",
+    primary: "bg-primary-light text-primary",
+    success: "bg-feedback-success/10 text-feedback-success",
+    warning: "bg-primary-light text-primary",
+    danger: "bg-feedback-danger/10 text-feedback-danger",
   };
 
   return (

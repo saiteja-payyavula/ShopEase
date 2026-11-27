@@ -1,9 +1,96 @@
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import type { OrderStatus, Prisma } from "../../generated/prisma/client";
 import { prisma } from "../prisma";
 import { ORDER_STATUS_LABELS } from "../orders-client";
 import { productInclude } from "./catalog";
 import { ApiError } from "./http";
+import {
+  generateGuestOrderToken,
+  hashGuestOrderToken,
+} from "./auth/session";
+
+const FREE_SHIPPING_THRESHOLD_CENTS = 99_900;
+const STANDARD_SHIPPING_FEE_CENTS = 7_900;
+const EXPRESS_SHIPPING_FEE_CENTS = 14_900;
+
+function calculateOrderFinancials(
+  items: Array<{
+    unitPriceCents: number;
+    originalUnitPriceCents: number;
+    quantity: number;
+  }>,
+  shippingMethod: "STANDARD" | "EXPRESS",
+) {
+  let subtotalCents = 0;
+  let discountedSubtotalCents = 0;
+  let discountCents = 0;
+
+  for (const item of items) {
+    subtotalCents += item.originalUnitPriceCents * item.quantity;
+    discountedSubtotalCents += item.unitPriceCents * item.quantity;
+    discountCents +=
+      Math.max(0, item.originalUnitPriceCents - item.unitPriceCents) *
+      item.quantity;
+  }
+
+  const shippingCents =
+    items.length === 0
+      ? 0
+      : shippingMethod === "EXPRESS"
+        ? EXPRESS_SHIPPING_FEE_CENTS
+        : discountedSubtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS
+          ? 0
+          : STANDARD_SHIPPING_FEE_CENTS;
+
+  const totalCents = discountedSubtotalCents + shippingCents;
+  if (totalCents > 999_999_999_999) {
+    throw new ApiError(
+      "Order total exceeds the supported limit.",
+      400,
+      "INVALID_TOTAL",
+    );
+  }
+
+  return {
+    subtotalCents,
+    discountedSubtotalCents,
+    discountCents,
+    shippingCents,
+    totalCents,
+  };
+}
+
+function getProductVariantInfo(slug: string) {
+  if (slug === "aerosound-pro") {
+    return {
+      validVariants: ["Standard Edition", "Deluxe Bundle"],
+      validColors: [
+        "Matte Midnight Black",
+        "Platinum Silver",
+        "Deep Navy",
+        "Sand Dune Beige",
+      ],
+      getAdjustments: (variantName: string) => {
+        if (variantName === "Deluxe Bundle") {
+          return {
+            priceAdjustmentCents: 250_000,
+            originalPriceAdjustmentCents: 350_000,
+          };
+        }
+        return { priceAdjustmentCents: 0, originalPriceAdjustmentCents: 0 };
+      },
+    };
+  }
+
+  return {
+    validVariants: ["Standard Edition"],
+    validColors: [],
+    getAdjustments: () => ({
+      priceAdjustmentCents: 0,
+      originalPriceAdjustmentCents: 0,
+    }),
+  };
+}
 
 const orderInclude = {
   items: { orderBy: { createdAt: "asc" } },
@@ -177,10 +264,7 @@ export async function createOrder(
     }
 
     const productQuantities = new Map<string, number>();
-    let subtotalCents = 0;
-    let discountedSubtotalCents = 0;
-    let discountCents = 0;
-    for (const item of cart.items) {
+    const calculatedItems = cart.items.map((item) => {
       if (!item.product.isActive) {
         throw new ApiError(
           "A cart product is no longer available.",
@@ -188,29 +272,29 @@ export async function createOrder(
           "PRODUCT_UNAVAILABLE",
         );
       }
-      const quantity = (productQuantities.get(item.productId) ?? 0) + item.quantity;
-      productQuantities.set(item.productId, quantity);
+      productQuantities.set(
+        item.productId,
+        (productQuantities.get(item.productId) ?? 0) + item.quantity,
+      );
       const priceCents = Math.round(item.product.price.toNumber() * 100);
       const originalPriceCents = Math.round(
         (item.product.originalPrice ?? item.product.price).toNumber() * 100,
       );
-      subtotalCents += originalPriceCents * item.quantity;
-      discountedSubtotalCents += priceCents * item.quantity;
-      discountCents += Math.max(0, originalPriceCents - priceCents) * item.quantity;
-    }
+      return {
+        unitPriceCents: priceCents,
+        originalUnitPriceCents: originalPriceCents,
+        quantity: item.quantity,
+      };
+    });
 
-    const shippingCents =
-      input.shippingMethod === "EXPRESS"
-        ? 14_900
-        : discountedSubtotalCents >= 99_900
-          ? 0
-          : 7_900;
-    const totalCents = discountedSubtotalCents + shippingCents;
-    if (totalCents > 999_999_999_999) {
-      throw new ApiError("Order total exceeds the supported limit.", 400, "INVALID_TOTAL");
-    }
+    const financials = calculateOrderFinancials(
+      calculatedItems,
+      input.shippingMethod,
+    );
 
-    for (const [productId, quantity] of productQuantities) {
+    const sortedProductIds = Array.from(productQuantities.keys()).sort();
+    for (const productId of sortedProductIds) {
+      const quantity = productQuantities.get(productId)!;
       const result = await transaction.product.updateMany({
         where: { id: productId, isActive: true, stock: { gte: quantity } },
         data: { stock: { decrement: quantity } },
@@ -232,6 +316,7 @@ export async function createOrder(
         reference,
         userId: user.id,
         addressId,
+        guestTokenHash: null,
         customerName: user.name,
         customerEmail: user.email,
         customerPhone: input.contactPhone,
@@ -243,11 +328,11 @@ export async function createOrder(
         country: deliveryAddress.country,
         shippingMethod: input.shippingMethod,
         status: "ORDER_PLACED",
-        subtotal: (subtotalCents / 100).toFixed(2),
-        discount: (discountCents / 100).toFixed(2),
-        discountedSubtotal: (discountedSubtotalCents / 100).toFixed(2),
-        shipping: (shippingCents / 100).toFixed(2),
-        total: (totalCents / 100).toFixed(2),
+        subtotal: (financials.subtotalCents / 100).toFixed(2),
+        discount: (financials.discountCents / 100).toFixed(2),
+        discountedSubtotal: (financials.discountedSubtotalCents / 100).toFixed(2),
+        shipping: (financials.shippingCents / 100).toFixed(2),
+        total: (financials.totalCents / 100).toFixed(2),
         currency: "INR",
         placedAt,
         estimatedDelivery: addBusinessDays(
@@ -272,7 +357,7 @@ export async function createOrder(
           create: {
             method: input.paymentMethod,
             status: paymentStatus,
-            amount: (totalCents / 100).toFixed(2),
+            amount: (financials.totalCents / 100).toFixed(2),
             currency: "INR",
           },
         },
@@ -298,6 +383,249 @@ export async function createOrder(
   });
 }
 
+export async function createGuestOrder(input: {
+  customerName: string;
+  customerEmail: string;
+  contactPhone: string;
+  address: {
+    addressLine1: string;
+    addressLine2?: string;
+    city: string;
+    state: string;
+    postalCode: string;
+    country: string;
+  };
+  shippingMethod: "STANDARD" | "EXPRESS";
+  paymentMethod: "COD" | "UPI" | "CARD";
+  items: Array<{
+    productSlug: string;
+    quantity: number;
+    selectedColor?: string;
+    selectedVariant: string;
+  }>;
+}) {
+  if (input.items.length === 0) {
+    throw new ApiError("At least one product item is required.", 400, "EMPTY_ORDER");
+  }
+
+  return prisma.$transaction(async (transaction) => {
+    type MergedLine = {
+      productSlug: string;
+      quantity: number;
+      selectedColor?: string;
+      selectedVariant: string;
+    };
+    const mergedLinesMap = new Map<string, MergedLine>();
+    for (const item of input.items) {
+      const normalizedColor = item.selectedColor?.trim() || undefined;
+      const normalizedVariant = item.selectedVariant.trim() || "Standard Edition";
+      const key = JSON.stringify([
+        item.productSlug,
+        normalizedColor ?? "",
+        normalizedVariant,
+      ]);
+      const existing = mergedLinesMap.get(key);
+      if (existing) {
+  const combinedQuantity = existing.quantity + item.quantity;
+
+  if (combinedQuantity > 99) {
+    throw new ApiError(
+      "Maximum quantity per product is 99",
+      400,
+      "VALIDATION_ERROR",
+    );
+  }
+
+  existing.quantity = combinedQuantity;
+} else {
+        mergedLinesMap.set(key, {
+          productSlug: item.productSlug,
+          quantity: item.quantity,
+          selectedColor: normalizedColor,
+          selectedVariant: normalizedVariant,
+        });
+      }
+    }
+    const mergedLines = Array.from(mergedLinesMap.values());
+
+    const slugs = Array.from(new Set(mergedLines.map((line) => line.productSlug)));
+    const products = await transaction.product.findMany({
+      where: { slug: { in: slugs }, isActive: true },
+      include: productInclude,
+    });
+    const productMap = new Map(products.map((p) => [p.slug, p]));
+    for (const slug of slugs) {
+      if (!productMap.has(slug)) {
+        throw new ApiError(
+          `Product "${slug}" was not found or is unavailable.`,
+          404,
+          "PRODUCT_UNAVAILABLE",
+        );
+      }
+    }
+
+    for (const line of mergedLines) {
+      const product = productMap.get(line.productSlug)!;
+      const variantInfo = getProductVariantInfo(line.productSlug);
+      if (!variantInfo.validVariants.includes(line.selectedVariant)) {
+        throw new ApiError(
+          `Variant "${line.selectedVariant}" is not valid for "${product.name}".`,
+          400,
+          "INVALID_VARIANT",
+        );
+      }
+      if (variantInfo.validColors.length > 0) {
+        if (
+          !line.selectedColor ||
+          !variantInfo.validColors.includes(line.selectedColor)
+        ) {
+          throw new ApiError(
+            `Please select a valid color for "${product.name}".`,
+            400,
+            "INVALID_COLOR",
+          );
+        }
+      } else if (line.selectedColor) {
+        throw new ApiError(
+          `Color selection is not available for "${product.name}".`,
+          400,
+          "INVALID_COLOR",
+        );
+      }
+    }
+
+    const productQuantities = new Map<string, number>();
+    for (const line of mergedLines) {
+      const product = productMap.get(line.productSlug)!;
+      productQuantities.set(
+        product.id,
+        (productQuantities.get(product.id) ?? 0) + line.quantity,
+      );
+    }
+
+    const sortedProductIds = Array.from(productQuantities.keys()).sort();
+    for (const productId of sortedProductIds) {
+      const quantity = productQuantities.get(productId)!;
+      const result = await transaction.product.updateMany({
+        where: { id: productId, isActive: true, stock: { gte: quantity } },
+        data: { stock: { decrement: quantity } },
+      });
+      if (result.count !== 1) {
+        throw new ApiError(
+          "A product no longer has enough stock.",
+          409,
+          "INSUFFICIENT_STOCK",
+        );
+      }
+    }
+
+    const calculatedLines = mergedLines.map((line) => {
+      const product = productMap.get(line.productSlug)!;
+      const variantInfo = getProductVariantInfo(line.productSlug);
+      const adjustments = variantInfo.getAdjustments(line.selectedVariant);
+      const basePriceCents = Math.round(product.price.toNumber() * 100);
+      const baseOriginalPriceCents = Math.round(
+        (product.originalPrice ?? product.price).toNumber() * 100,
+      );
+      const unitPriceCents = basePriceCents + adjustments.priceAdjustmentCents;
+      const originalUnitPriceCents =
+        baseOriginalPriceCents + adjustments.originalPriceAdjustmentCents;
+
+      return {
+        product,
+        line,
+        unitPriceCents,
+        originalUnitPriceCents,
+        unitPriceDecimal: (unitPriceCents / 100).toFixed(2),
+        originalUnitPriceDecimal: (originalUnitPriceCents / 100).toFixed(2),
+      };
+    });
+
+    const financials = calculateOrderFinancials(
+      calculatedLines.map((c) => ({
+        unitPriceCents: c.unitPriceCents,
+        originalUnitPriceCents: c.originalUnitPriceCents,
+        quantity: c.line.quantity,
+      })),
+      input.shippingMethod,
+    );
+
+    const guestAccessToken = generateGuestOrderToken();
+    const guestTokenHash = hashGuestOrderToken(guestAccessToken);
+
+    const placedAt = new Date();
+    const reference = `SE-${randomUUID().replaceAll("-", "").toUpperCase()}`;
+    const paymentStatus = input.paymentMethod === "COD" ? "COD_DUE" : "PENDING";
+
+    const order = await transaction.order.create({
+      data: {
+        reference,
+        userId: null,
+        addressId: null,
+        guestTokenHash,
+        customerName: input.customerName,
+        customerEmail: input.customerEmail,
+        customerPhone: input.contactPhone,
+        addressLine1: input.address.addressLine1,
+        addressLine2: input.address.addressLine2 || null,
+        city: input.address.city,
+        state: input.address.state,
+        postalCode: input.address.postalCode,
+        country: input.address.country,
+        shippingMethod: input.shippingMethod,
+        status: "ORDER_PLACED",
+        subtotal: (financials.subtotalCents / 100).toFixed(2),
+        discount: (financials.discountCents / 100).toFixed(2),
+        discountedSubtotal: (financials.discountedSubtotalCents / 100).toFixed(2),
+        shipping: (financials.shippingCents / 100).toFixed(2),
+        total: (financials.totalCents / 100).toFixed(2),
+        currency: "INR",
+        placedAt,
+        estimatedDelivery: addBusinessDays(
+          placedAt,
+          input.shippingMethod === "EXPRESS" ? 2 : 5,
+        ),
+        items: {
+          create: calculatedLines.map((c) => ({
+            productId: c.product.id,
+            productName: c.product.name,
+            brand: c.product.brand,
+            imageUrl: c.product.images[0]?.url ?? "",
+            imageAlt: c.product.images[0]?.altText ?? c.product.name,
+            quantity: c.line.quantity,
+            selectedColor: c.line.selectedColor || null,
+            selectedVariant: c.line.selectedVariant,
+            unitPrice: c.unitPriceDecimal,
+            originalUnitPrice: c.originalUnitPriceDecimal,
+          })),
+        },
+        payments: {
+          create: {
+            method: input.paymentMethod,
+            status: paymentStatus,
+            amount: (financials.totalCents / 100).toFixed(2),
+            currency: "INR",
+          },
+        },
+        notifications: {
+          create: {
+            userId: null,
+            type: "ORDER_UPDATE",
+            title: "Order placed",
+            message: `Order #${reference} has been placed.`,
+          },
+        },
+      },
+      include: orderInclude,
+    });
+
+    return {
+      order: serializeOrder(order),
+      guestAccessToken,
+    };
+  });
+}
+
 export async function listUserOrders(
   userId: string,
   page: number,
@@ -320,15 +648,42 @@ export async function listUserOrders(
   };
 }
 
-export async function getUserOrder(userId: string, reference: string) {
-  const order = await prisma.order.findFirst({
-    where: { userId, reference },
+export async function getOrderForViewer(
+  reference: string,
+  viewer: {
+    userId?: string | null;
+    guestToken?: string | null;
+  },
+) {
+  const order = await prisma.order.findUnique({
+    where: { reference },
     include: orderInclude,
   });
   if (!order) {
     throw new ApiError("Order was not found.", 404, "NOT_FOUND");
   }
-  return serializeOrder(order);
+
+  if (viewer.userId && order.userId === viewer.userId) {
+    return serializeOrder(order);
+  }
+
+  if (order.guestTokenHash && viewer.guestToken) {
+    const computedHash = hashGuestOrderToken(viewer.guestToken);
+    const expectedBuffer = Buffer.from(order.guestTokenHash, "utf-8");
+    const actualBuffer = Buffer.from(computedHash, "utf-8");
+    if (
+      expectedBuffer.length === actualBuffer.length &&
+      timingSafeEqual(expectedBuffer, actualBuffer)
+    ) {
+      return serializeOrder(order);
+    }
+  }
+
+  throw new ApiError("Order was not found.", 404, "NOT_FOUND");
+}
+
+export async function getUserOrder(userId: string, reference: string) {
+  return getOrderForViewer(reference, { userId });
 }
 
 export async function getAdminOrder(reference: string) {

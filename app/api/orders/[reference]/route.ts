@@ -1,6 +1,9 @@
 import type { NextRequest } from "next/server";
-import { getUserOrder } from "../../../lib/api/orders";
-import { requireUser } from "../../../lib/api/auth/session";
+import { getOrderForViewer } from "../../../lib/api/orders";
+import {
+  getGuestOrderToken,
+  getSessionUser,
+} from "../../../lib/api/auth/session";
 import { errorResponse, jsonResponse } from "../../../lib/api/http";
 
 export async function GET(
@@ -8,9 +11,16 @@ export async function GET(
   context: { params: Promise<{ reference: string }> },
 ) {
   try {
-    const user = await requireUser(request);
     const { reference } = await context.params;
-    return jsonResponse(await getUserOrder(user.id, reference));
+    const user = await getSessionUser(request);
+    const guestToken = getGuestOrderToken(request, reference);
+
+    return jsonResponse(
+      await getOrderForViewer(reference, {
+        userId: user?.id,
+        guestToken,
+      }),
+    );
   } catch (error) {
     return errorResponse(error);
   }

@@ -249,6 +249,7 @@ model Order {
   currency           String         @default("INR") @db.Char(3)
   placedAt           DateTime       @default(now())
   estimatedDelivery  DateTime?
+  guestTokenHash     String?        @db.Char(64)
   user               User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
   address            Address?       @relation(fields: [addressId], references: [id], onDelete: SetNull)
   items              OrderItem[]
@@ -260,6 +261,7 @@ model Order {
   @@index([userId, placedAt])
   @@index([customerEmail, placedAt])
   @@index([status, placedAt])
+  @@index([guestTokenHash])
 }
 
 model OrderItem {

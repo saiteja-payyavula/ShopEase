@@ -13,7 +13,7 @@ function SearchBar() {
   return (
     <form
       action="/products"
-      className="flex h-11 min-w-0 items-center overflow-hidden rounded-xl bg-surface-container-low ring-1 ring-transparent transition focus-within:ring-focus-ring"
+      className="flex h-12 min-w-0 items-center overflow-hidden rounded-xl bg-surface-container-low ring-1 ring-transparent transition focus-within:ring-focus-ring"
       role="search"
     >
       <label className="sr-only" htmlFor="store-search">
@@ -29,7 +29,7 @@ function SearchBar() {
       />
       <button
         aria-label="Search"
-        className="flex h-full w-12 shrink-0 items-center justify-center bg-primary-container text-white transition-colors hover:bg-primary"
+        className="flex h-full w-12 shrink-0 items-center justify-center bg-primary text-white transition-colors hover:bg-primary-hover"
         type="submit"
       >
         <StorefrontIcon className="size-5" name="search" />
@@ -42,16 +42,8 @@ function HeaderActions() {
   return (
     <div className="flex shrink-0 items-center gap-1 sm:gap-3">
       <Link
-        className="hidden items-center gap-2 rounded-lg px-2 py-2 text-sm text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-foreground xl:flex"
-        href="/help"
-        prefetch={false}
-      >
-        <StorefrontIcon className="size-5" name="headset" />
-        <span>Help</span>
-      </Link>
-      <Link
         aria-label="Wishlist"
-        className="flex size-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-primary"
+        className="flex size-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary"
         href="/wishlist"
         prefetch={false}
       >
@@ -59,7 +51,7 @@ function HeaderActions() {
       </Link>
       <Link
         aria-label="Shopping cart"
-        className="relative flex size-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-primary sm:w-auto sm:gap-2 sm:px-2"
+        className="relative flex size-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary sm:w-auto sm:gap-2 sm:px-3"
         href="/cart"
         prefetch={false}
       >
@@ -83,7 +75,7 @@ function HeaderActions() {
 
 export function StorefrontHeader() {
   return (
-    <header className="sticky top-0 z-50 bg-surface-card shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <header className="sticky top-0 z-50 bg-surface-card shadow-[0_1px_8px_rgba(0,0,0,0.04)]" data-storefront-chrome>
       <div className="bg-surface-container-high text-on-surface-variant">
         <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-4 text-[11px] sm:px-6 lg:px-8">
           <div className="flex items-center gap-5">
@@ -91,18 +83,18 @@ export function StorefrontHeader() {
               <StorefrontIcon className="size-4 text-primary" name="truck" />
               Free shipping on orders over {formatPrice(999)}
             </span>
-            <span className="hidden items-center gap-1.5 border-l border-outline-variant pl-5 sm:inline-flex">
+            <span className="hidden items-center gap-1.5 border-l border-border-strong pl-5 sm:inline-flex">
               <StorefrontIcon className="size-4 text-primary" name="headset" />
               24/7 Support
             </span>
           </div>
           <Link
-            className="hidden items-center gap-1.5 transition-colors hover:text-primary sm:inline-flex"
+            className="hidden items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary sm:inline-flex"
             href="/orders"
             prefetch={false}
           >
             Track Order
-            <span aria-hidden="true">→</span>
+            <StorefrontIcon className="size-4" name="arrow-right" />
           </Link>
         </div>
       </div>

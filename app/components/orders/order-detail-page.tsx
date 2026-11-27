@@ -3,22 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  advanceDemoOrderStatus,
-  canCancelDemoOrder,
-  cancelDemoOrder,
-  getDemoOrderStatus,
-  getDemoOrders,
-  type DemoOrder,
-} from "../../lib/demo-orders";
 import { fetchAccountData } from "../../lib/account-client";
 import { formatPrice } from "../../lib/format-price";
 import { ORDER_STATUS_LABELS, type UserOrder } from "../../lib/orders-client";
 import { useAuth } from "../account/auth-provider";
-import {
-  DatabaseOrderStatusTimeline,
-  OrderStatusTimeline,
-} from "./order-status-timeline";
+import { DatabaseOrderStatusTimeline } from "./order-status-timeline";
 
 function formatOrderDate(value: string) {
   return new Date(value).toLocaleDateString("en-IN", {
@@ -234,87 +223,55 @@ function DatabaseOrderDetail({ order }: { order: UserOrder }) {
 }
 
 export function OrderDetailPage({ reference }: { reference: string }) {
-  const { user, isLoaded: isAuthLoaded, loadError: authLoadError } = useAuth();
-  const [demoOrder, setDemoOrder] = useState<DemoOrder | null>(null);
+  const { isLoaded: isAuthLoaded, loadError: authLoadError } = useAuth();
   const [databaseOrder, setDatabaseOrder] = useState<UserOrder | null>(null);
   const [loadedKey, setLoadedKey] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loadErrorKey, setLoadErrorKey] = useState("");
-  const [actionError, setActionError] = useState<string | null>(null);
-  const [isConfirmingCancellation, setIsConfirmingCancellation] =
-    useState(false);
   const [requestAttempt, setRequestAttempt] = useState(0);
-  const requestKey = user
-    ? `user:${user.id}:${reference}:${requestAttempt}`
-    : `guest:${reference}:${requestAttempt}`;
+  const requestKey = `${reference}:${requestAttempt}`;
   const isLoaded = isAuthLoaded && loadedKey === requestKey;
 
   useEffect(() => {
     if (!isAuthLoaded || authLoadError) return;
+
     let cancelled = false;
+    const controller = new AbortController();
+    const attempt = requestAttempt;
 
-    if (user) {
-      const controller = new AbortController();
-      void fetchAccountData<UserOrder>(
-        `/api/orders/${encodeURIComponent(reference)}`,
-        { signal: controller.signal },
-      )
-        .then((order) => {
-          if (!cancelled) setDatabaseOrder(order);
-        })
-        .catch((error: unknown) => {
-          if (!cancelled) {
-            setDatabaseOrder(null);
-            setLoadErrorKey(requestKey);
-            setLoadError(
-              error instanceof Error
-                ? error.message
-                : "This order could not be loaded.",
-            );
-          }
-        })
-        .finally(() => {
-          if (!cancelled) setLoadedKey(requestKey);
-        });
+    void fetchAccountData<UserOrder>(
+      `/api/orders/${encodeURIComponent(reference)}`,
+      { signal: controller.signal },
+    )
+      .then((order) => {
+        if (!cancelled && attempt === requestAttempt) {
+          setDatabaseOrder(order);
+        }
+      })
+      .catch((error: unknown) => {
+        if (!cancelled && attempt === requestAttempt) {
+          setDatabaseOrder(null);
+          setLoadErrorKey(requestKey);
+          setLoadError(
+            error instanceof Error
+              ? error.message
+              : "This order could not be loaded.",
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled && attempt === requestAttempt) {
+          setLoadedKey(requestKey);
+        }
+      });
 
-      return () => {
-        cancelled = true;
-        controller.abort();
-      };
-    }
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [authLoadError, isAuthLoaded, reference, requestAttempt, requestKey]);
 
-    const timeoutId = window.setTimeout(() => {
-      try {
-        setDemoOrder(
-          getDemoOrders().find((savedOrder) => savedOrder.reference === reference) ??
-            null,
-        );
-      } catch (error) {
-        console.error("Unable to load the ShopEase order details.", error);
-        setLoadErrorKey(requestKey);
-        setLoadError("This order could not be loaded from this browser.");
-      } finally {
-        setLoadedKey(requestKey);
-      }
-    }, 0);
-
-    return () => window.clearTimeout(timeoutId);
-  }, [authLoadError, isAuthLoaded, reference, requestAttempt, requestKey, user]);
-
-  function runOrderAction(action: () => DemoOrder) {
-    try {
-      setDemoOrder(action());
-      setActionError(null);
-      setIsConfirmingCancellation(false);
-    } catch (error) {
-      console.error("Unable to update the ShopEase demo order.", error);
-      setActionError(
-        error instanceof Error
-          ? error.message
-          : "The order could not be updated in this browser.",
-      );
-    }
-  }
+  const requestError = loadErrorKey === requestKey ? loadError : null;
 
   if (authLoadError) {
     return (
@@ -348,13 +305,7 @@ export function OrderDetailPage({ reference }: { reference: string }) {
     );
   }
 
-  if (user && databaseOrder && loadedKey === requestKey) {
-    return <DatabaseOrderDetail order={databaseOrder} />;
-  }
-
-  const requestError = loadErrorKey === requestKey ? loadError : null;
-  const order = user ? null : demoOrder;
-  if (requestError || !order) {
+  if (requestError || !databaseOrder) {
     return (
       <main className="min-h-[55vh] bg-background px-4 py-12 sm:px-6">
         <section className="mx-auto max-w-xl rounded-2xl bg-surface-card p-6 text-center shadow-sm sm:p-10">
@@ -362,20 +313,15 @@ export function OrderDetailPage({ reference }: { reference: string }) {
             Order not found
           </h1>
           <p className="mt-3 text-sm leading-6 text-text-muted" role="alert">
-            {requestError ??
-              (user
-                ? "This order could not be found in your account."
-                : "This order reference is not saved in this browser.")}
+            {requestError ?? "This order could not be found."}
           </p>
-          {user && requestError && (
-            <button
-              className="mt-5 inline-flex h-10 items-center justify-center rounded-lg border border-border-subtle px-4 text-sm font-semibold text-primary transition hover:bg-primary-fixed/30"
-              onClick={() => setRequestAttempt((attempt) => attempt + 1)}
-              type="button"
-            >
-              Try again
-            </button>
-          )}
+          <button
+            className="mt-5 inline-flex h-10 items-center justify-center rounded-lg border border-border-subtle px-4 text-sm font-semibold text-primary transition hover:bg-primary-fixed/30"
+            onClick={() => setRequestAttempt((attempt) => attempt + 1)}
+            type="button"
+          >
+            Try again
+          </button>
           <Link
             className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-primary-container px-5 text-sm font-semibold text-white transition hover:bg-primary"
             href="/orders"
@@ -387,190 +333,5 @@ export function OrderDetailPage({ reference }: { reference: string }) {
     );
   }
 
-  const status = getDemoOrderStatus(order);
-  const canCancel = canCancelDemoOrder(order);
-  const canAdvance =
-    status !== "Cancelled" && status !== "Delivered";
-
-  return (
-    <main className="min-h-[60vh] bg-background">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
-        <Link
-          className="text-sm font-semibold text-primary hover:underline"
-          href="/orders"
-        >
-          ← Back to My Orders
-        </Link>
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-primary">
-              Order details
-            </p>
-            <h1 className="mt-1 break-all font-display text-2xl font-bold text-foreground sm:text-3xl">
-              #{order.reference}
-            </h1>
-            <p className="mt-2 text-sm text-text-muted">
-              Placed {formatOrderDate(order.placedAt)}
-            </p>
-          </div>
-          <span
-            className={`w-fit rounded-full px-3 py-1.5 text-sm font-semibold ${
-              status === "Cancelled"
-                ? "bg-feedback-danger/10 text-feedback-danger"
-                : status === "Delivered"
-                  ? "bg-feedback-success/10 text-feedback-success"
-                  : "bg-primary-fixed text-primary"
-            }`}
-          >
-            {status}
-          </span>
-        </div>
-
-        <div className="mt-6 space-y-6">
-          <OrderStatusTimeline order={order} />
-
-          <section className="rounded-2xl bg-surface-card p-4 shadow-sm sm:p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="font-display text-lg font-bold text-foreground">
-                  Products
-                </h2>
-                <p className="mt-1 text-sm text-text-muted">
-                  Estimated delivery: {formatOrderDate(order.estimatedDelivery)}
-                </p>
-              </div>
-              <span className="text-sm font-semibold text-foreground">
-                {order.items.reduce((quantity, item) => quantity + item.quantity, 0)}{" "}
-                items
-              </span>
-            </div>
-            <ul className="divide-y divide-border-subtle">
-              {order.items.map((item) => (
-                <li
-                  className="flex min-w-0 items-center gap-3 py-4 first:pt-0 last:pb-0 sm:gap-4"
-                  key={`${item.productId}-${item.selectedColor ?? ""}-${item.selectedVariant}`}
-                >
-                  <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-surface-container-low sm:size-20">
-                    <Image
-                      alt={item.imageAlt}
-                      className="object-contain p-1"
-                      fill
-                      sizes="(max-width: 639px) 64px, 80px"
-                      src={item.image}
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-primary">
-                      {item.brand}
-                    </p>
-                    <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-foreground">
-                      {item.name}
-                    </h3>
-                    <p className="mt-1 text-xs text-text-muted">
-                      {item.selectedColor ? `${item.selectedColor} · ` : ""}
-                      {item.selectedVariant} · Qty: {item.quantity}
-                    </p>
-                  </div>
-                  <p className="shrink-0 text-right text-sm font-bold tabular-nums text-foreground">
-                    {formatPrice(item.unitPrice * item.quantity)}
-                    <span className="mt-1 block text-xs font-normal text-text-muted">
-                      {formatPrice(item.unitPrice)} each
-                    </span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-4">
-              <span className="font-semibold text-foreground">Order total</span>
-              <span className="font-display text-xl font-bold tabular-nums text-primary">
-                {formatPrice(order.summary.total)}
-              </span>
-            </div>
-          </section>
-
-          <section className="rounded-2xl bg-surface-card p-4 shadow-sm sm:p-6">
-            <h2 className="font-display text-lg font-bold text-foreground">
-              Delivery address
-            </h2>
-            <address className="mt-3 space-y-1 text-sm not-italic leading-5 text-on-surface-variant">
-              <p className="font-semibold text-foreground">
-                {order.contact.fullName}
-              </p>
-              <p>{order.address.addressLine1}</p>
-              {order.address.addressLine2 && <p>{order.address.addressLine2}</p>}
-              <p>
-                {order.address.city}, {order.address.state}{" "}
-                {order.address.postalCode}
-              </p>
-              <p>India</p>
-            </address>
-          </section>
-
-          <section className="rounded-2xl border border-border-subtle bg-surface-container-low p-4 sm:p-5">
-            <h2 className="font-display font-bold text-foreground">
-              Demo order actions
-            </h2>
-            <p className="mt-1 text-sm leading-5 text-text-muted">
-              Preview status changes locally. No carrier or messaging service is connected.
-            </p>
-            {actionError && (
-              <p className="mt-3 text-sm text-feedback-danger" role="alert">
-                {actionError}
-              </p>
-            )}
-            <div className="mt-4 flex flex-wrap gap-3">
-              {canAdvance && (
-                <button
-                  className="inline-flex min-h-10 items-center justify-center rounded-lg bg-primary-container px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary"
-                  onClick={() =>
-                    runOrderAction(() => advanceDemoOrderStatus(order.reference))
-                  }
-                  type="button"
-                >
-                  Advance demo status
-                </button>
-              )}
-              {canCancel && !isConfirmingCancellation && (
-                <button
-                  className="inline-flex min-h-10 items-center justify-center rounded-lg border border-feedback-danger/30 px-4 py-2 text-sm font-semibold text-feedback-danger transition hover:bg-feedback-danger/5"
-                  onClick={() => setIsConfirmingCancellation(true)}
-                  type="button"
-                >
-                  Cancel order
-                </button>
-              )}
-              {canCancel && isConfirmingCancellation && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm text-foreground">
-                    Cancel this order?
-                  </span>
-                  <button
-                    className="min-h-10 rounded-lg bg-feedback-danger px-4 py-2 text-sm font-semibold text-white"
-                    onClick={() =>
-                      runOrderAction(() => cancelDemoOrder(order.reference))
-                    }
-                    type="button"
-                  >
-                    Confirm cancellation
-                  </button>
-                  <button
-                    className="min-h-10 rounded-lg border border-border-subtle px-4 py-2 text-sm font-semibold text-foreground"
-                    onClick={() => setIsConfirmingCancellation(false)}
-                    type="button"
-                  >
-                    Keep order
-                  </button>
-                </div>
-              )}
-              {!canAdvance && !canCancel && (
-                <p className="text-sm font-medium text-text-muted">
-                  No further demo actions are available for this order.
-                </p>
-              )}
-            </div>
-          </section>
-        </div>
-      </div>
-    </main>
-  );
+  return <DatabaseOrderDetail order={databaseOrder} />;
 }

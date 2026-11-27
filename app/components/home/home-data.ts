@@ -35,7 +35,7 @@ export const categories: Category[] = [
     name: "Smartphones & Audio",
     count: "450+ Items",
     icon: "headphones",
-    tone: "bg-primary-fixed text-primary",
+    tone: "bg-primary-light text-primary",
     href: "/products?category=electronics",
   },
   {
@@ -49,7 +49,7 @@ export const categories: Category[] = [
     name: "Fashion & Streetwear",
     count: "850+ Items",
     icon: "apparel",
-    tone: "bg-blue-100 text-blue-800",
+    tone: "bg-primary-light text-primary",
     href: "/products?category=fashion-apparel",
   },
   {
@@ -63,14 +63,14 @@ export const categories: Category[] = [
     name: "Beauty & Wellness",
     count: "390+ Items",
     icon: "beauty",
-    tone: "bg-red-100 text-red-700",
+    tone: "bg-primary-light text-primary",
     href: "/products?category=beauty-personal-care",
   },
   {
     name: "Fitness & Outdoors",
     count: "180+ Items",
     icon: "fitness",
-    tone: "bg-indigo-100 text-indigo-800",
+    tone: "bg-primary-light text-primary",
     href: "/products?category=sports-outdoors",
   },
 ];

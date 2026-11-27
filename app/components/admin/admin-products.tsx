@@ -650,7 +650,7 @@ export function AdminProducts() {
                           <span
                             className={`font-semibold tabular-nums ${
                               product.stock <= ADMIN_LOW_STOCK_THRESHOLD
-                                ? "text-amber-800"
+                                ? "text-primary"
                                 : "text-foreground"
                             }`}
                           >

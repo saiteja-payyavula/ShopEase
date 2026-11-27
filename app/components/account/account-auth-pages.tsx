@@ -162,8 +162,8 @@ export function SignUpPage() {
     if (phone && !isValidIndianPhone(phone)) {
       nextErrors.phone = "Enter a valid 10-digit Indian mobile number.";
     }
-    if (password.length < 12) {
-      nextErrors.password = "Use at least 12 characters.";
+    if (password.length < 8) {
+      nextErrors.password = "Password must be at least 8 characters.";
     }
     if (password !== confirmPassword) {
       nextErrors.confirmPassword = "The passwords do not match.";
@@ -238,7 +238,7 @@ export function SignUpPage() {
               id="signup-password"
               label="Password"
               maxLength={128}
-              minLength={12}
+              minLength={8}
               onChange={setPassword}
               required
               type="password"
@@ -250,7 +250,7 @@ export function SignUpPage() {
               id="signup-confirm-password"
               label="Confirm password"
               maxLength={128}
-              minLength={12}
+              minLength={8}
               onChange={setConfirmPassword}
               required
               type="password"

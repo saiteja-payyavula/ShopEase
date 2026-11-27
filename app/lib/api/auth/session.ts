@@ -108,3 +108,39 @@ export function clearSessionCookie(response: NextResponse) {
     maxAge: 0,
   });
 }
+
+const guestOrderCookiePrefix = "shopease_guest_order_";
+const guestOrderDurationSeconds = 60 * 60 * 24 * 7;
+
+export function generateGuestOrderToken(): string {
+  return randomBytes(32).toString("base64url");
+}
+
+export function hashGuestOrderToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+export function getGuestOrderCookieName(reference: string): string {
+  return `${guestOrderCookiePrefix}${reference}`;
+}
+
+export function setGuestOrderCookie(
+  response: NextResponse,
+  reference: string,
+  token: string,
+) {
+  response.cookies.set(getGuestOrderCookieName(reference), token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/api/orders",
+    maxAge: guestOrderDurationSeconds,
+  });
+}
+
+export function getGuestOrderToken(
+  request: NextRequest,
+  reference: string,
+): string | undefined {
+  return request.cookies.get(getGuestOrderCookieName(reference))?.value;
+}

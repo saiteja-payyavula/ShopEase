@@ -14,8 +14,8 @@ import { SAVED_ADDRESSES_STORAGE_KEY } from "../../lib/demo-auth";
 import {
   fetchAccountData,
   type AccountAddress,
+  AccountApiError,
 } from "../../lib/account-client";
-import { saveDemoOrder, type DemoOrder } from "../../lib/demo-orders";
 import { useAuth } from "../account/auth-provider";
 import { catalogProducts } from "../products/product-data";
 import {
@@ -113,22 +113,6 @@ function getProduct(item: CartLineItem): CartProductSnapshot {
     throw new Error(`Checkout item references unknown product "${item.productId}".`);
   }
   return product;
-}
-
-function getEstimatedDelivery(placedAt: Date, shippingMethod: ShippingMethod) {
-  const deliveryDate = new Date(placedAt);
-  let businessDays = shippingMethod === "express" ? 2 : 5;
-
-  while (businessDays > 0) {
-    deliveryDate.setUTCDate(deliveryDate.getUTCDate() + 1);
-    const weekday = deliveryDate.getUTCDay();
-    if (weekday !== 0 && weekday !== 6) {
-      businessDays -= 1;
-    }
-  }
-
-  deliveryDate.setUTCHours(18, 0, 0, 0);
-  return deliveryDate.toISOString();
 }
 
 function InputField({
@@ -307,8 +291,8 @@ export function CheckoutPage() {
     items,
     isLoaded: isCartLoaded,
     cartError,
-    removeItem,
     refreshCart,
+    clearCart,
   } = useCart();
   const [currentStep, setCurrentStep] = useState(0);
   const [contactOverrides, setContactOverrides] = useState<
@@ -599,11 +583,11 @@ export function CheckoutPage() {
     if (activeItems.length === 0) {
       return;
     }
-    setOrderError(null);
 
-    if (user) {
-      setIsPlacingOrder(true);
-      try {
+    setOrderError(null);
+    setIsPlacingOrder(true);
+    try {
+      if (user) {
         const orderInput = {
           ...(selectedAddressId
             ? { addressId: selectedAddressId }
@@ -627,58 +611,46 @@ export function CheckoutPage() {
         );
         await refreshCart();
         router.push(`/order-success?ref=${encodeURIComponent(order.reference)}`);
-      } catch (error) {
-        setOrderError(
-          error instanceof Error ? error.message : "Your order could not be placed.",
-        );
-      } finally {
-        setIsPlacingOrder(false);
-      }
-      return;
-    }
-
-    const placedAt = new Date();
-    const order: DemoOrder = {
-      reference: `SE-${Date.now().toString(36).toUpperCase()}-${Math.random()
-        .toString(36)
-        .slice(2, 8)
-        .toUpperCase()}`,
-      placedAt: placedAt.toISOString(),
-      estimatedDelivery: getEstimatedDelivery(placedAt, shippingMethod),
-      contact,
-      address,
-      shippingMethod,
-      paymentMethod,
-      items: activeItems.map((item) => {
-        const product = getProduct(item);
-        return {
-          productId: item.productId,
-          name: product.name,
-          brand: product.brand,
-          image: product.image,
-          imageAlt: product.imageAlt,
-          quantity: item.quantity,
-          selectedColor: item.selectedColor,
-          selectedVariant: item.selectedVariant,
-          unitPrice: item.unitPrice,
-          originalUnitPrice: item.originalUnitPrice,
+      } else {
+        const orderInput = {
+          customerName: contact.fullName.trim(),
+          customerEmail: contact.email.trim(),
+          contactPhone: contact.phone.trim(),
+          address: {
+            addressLine1: address.addressLine1.trim(),
+            addressLine2: address.addressLine2.trim() || undefined,
+            city: address.city.trim(),
+            state: address.state.trim(),
+            postalCode: address.postalCode,
+            country: "India",
+          },
+          shippingMethod: shippingMethod === "express" ? "EXPRESS" : "STANDARD",
+          paymentMethod: paymentMethodValues[paymentMethod],
+          items: activeItems.map((item) => ({
+            productSlug: item.productId,
+            quantity: item.quantity,
+            selectedColor: item.selectedColor,
+            selectedVariant: item.selectedVariant,
+          })),
         };
-      }),
-      summary: orderSummary,
-    };
-
-    try {
-      saveDemoOrder(order);
+        const order = await fetchAccountData<{ reference: string }>(
+          "/api/orders",
+          { method: "POST", body: JSON.stringify(orderInput) },
+        );
+        clearCart();
+        router.push(`/order-success?ref=${encodeURIComponent(order.reference)}`);
+      }
     } catch (error) {
-      console.error("Unable to save the ShopEase demo order.", error);
+      if (error instanceof AccountApiError && error.status === 401 && user) {
+        router.push(`/login?next=${encodeURIComponent("/checkout")}`);
+        return;
+      }
       setOrderError(
-        "Your order could not be saved in this browser, so your cart is unchanged. Check browser storage and try again.",
+        error instanceof Error ? error.message : "Your order could not be placed.",
       );
-      return;
+    } finally {
+      setIsPlacingOrder(false);
     }
-
-    await Promise.all(activeItems.map((item) => removeItem(item.id)));
-    router.push(`/order-success?ref=${encodeURIComponent(order.reference)}`);
   }
 
   if (!isCartLoaded) {
@@ -788,17 +760,17 @@ export function CheckoutPage() {
         {(cartError || addressStorageError || addressActionError) && (
           <div className="mb-5 space-y-2" role="alert">
             {cartError && (
-              <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <p className="rounded-lg bg-feedback-danger/10 px-4 py-3 text-sm text-feedback-danger">
                 {cartError}
               </p>
             )}
             {addressStorageError && (
-              <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <p className="rounded-lg bg-feedback-danger/10 px-4 py-3 text-sm text-feedback-danger">
                 {addressStorageError}
               </p>
             )}
             {addressActionError && (
-              <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <p className="rounded-lg bg-feedback-danger/10 px-4 py-3 text-sm text-feedback-danger">
                 {addressActionError}
               </p>
             )}

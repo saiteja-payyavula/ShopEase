@@ -2,74 +2,48 @@ import Link from "next/link";
 import { StorefrontIcon } from "./storefront-icons";
 import { StorefrontLogo } from "./storefront-logo";
 
-const footerGroups = [
-  {
-    title: "Quick Links",
-    links: [
-      { label: "About Us", href: "/about" },
-      { label: "Careers", href: "/careers" },
-      { label: "Store Locator", href: "/stores" },
-      { label: "Press & Media", href: "/press" },
-      { label: "Admin Dashboard (Demo)", href: "/admin" },
-    ],
-  },
-  {
-    title: "Customer Care",
-    links: [
-      { label: "Help Center", href: "/help" },
-      { label: "Order Tracking", href: "/orders" },
-      { label: "Shipping & Delivery", href: "/shipping" },
-      { label: "Returns & Refunds", href: "/returns" },
-      { label: "Contact Support", href: "/contact" },
-    ],
-  },
-  {
-    title: "Your Account",
-    links: [
-      { label: "My Profile", href: "/account" },
-      { label: "Saved Addresses", href: "/account/addresses" },
-      { label: "My Orders", href: "/orders" },
-    ],
-  },
-];
+const footerLinks = {
+  quick: [
+    { id: "home", label: "Home", href: "/" },
+    { id: "products", label: "Products", href: "/products" },
+    { id: "categories", label: "Categories", href: "/products" },
+    { id: "my-orders", label: "My Orders", href: "/orders" },
+  ],
+  support: [
+    { id: "help-center", label: "Help Center", href: "/help" },
+    { id: "track-order", label: "Track Order", href: "/orders" },
+    { id: "contact-us", label: "Contact Us", href: "/contact" },
+  ],
+};
 
 export function StorefrontFooter() {
   return (
-    <footer className="border-t border-border-subtle bg-surface-card">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-5 lg:gap-10 lg:px-8">
-        <div>
-          <StorefrontLogo />
-          <p className="mt-4 max-w-xs text-sm leading-6 text-text-muted">
-            Your premier destination for frictionless online commerce.
-            Discover curated collections, verified quality, and delivery
-            right to your door.
-          </p>
-          <div className="mt-5 space-y-2 text-xs text-on-surface-variant">
-            <a
-              className="flex items-center gap-2 transition-colors hover:text-primary"
-              href="mailto:support@shopease.com"
-            >
-              <StorefrontIcon className="size-4 text-primary" name="mail" />
-              support@shopease.com
-            </a>
-            <a
-              className="flex items-center gap-2 transition-colors hover:text-primary"
-              href="tel:+18004567890"
-            >
-              <StorefrontIcon className="size-4 text-primary" name="phone" />
-              +1 (800) 456-7890
-            </a>
+    <footer className="bg-surface-card border-t border-border-subtle" data-storefront-chrome>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="lg:col-span-2">
+            <StorefrontLogo />
+            <p className="mt-3 max-w-xs text-sm leading-5 text-text-muted">
+              Your premier destination for frictionless online commerce.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-4 text-xs text-on-surface-variant">
+              <a
+                className="flex items-center gap-1.5 transition-colors hover:text-primary"
+                href="mailto:support@shopease.com"
+              >
+                <StorefrontIcon className="size-4 text-primary" name="mail" />
+                support@shopease.com
+              </a>
+            </div>
           </div>
-        </div>
 
-        {footerGroups.map((group) => (
-          <div key={group.title}>
+          <nav aria-label="Quick links">
             <h2 className="font-display text-sm font-semibold text-foreground">
-              {group.title}
+              Quick Links
             </h2>
-            <ul className="mt-4 space-y-3">
-              {group.links.map((link) => (
-                <li key={link.href}>
+            <ul className="mt-3 space-y-2">
+              {footerLinks.quick.map((link) => (
+                <li key={link.id}>
                   <Link
                     className="text-sm text-text-muted transition-colors hover:text-primary"
                     href={link.href}
@@ -80,89 +54,59 @@ export function StorefrontFooter() {
                 </li>
               ))}
             </ul>
-          </div>
-        ))}
+          </nav>
 
-        <div>
-          <h2 className="font-display text-sm font-semibold text-foreground">
-            Payment &amp; Security
-          </h2>
-          <p className="mt-4 text-sm leading-6 text-text-muted">
-            Shop with confidence. Your payment details are protected at every
-            step.
-          </p>
-          <div
-            aria-label="Accepted payment methods"
-            className="mt-4 flex flex-wrap gap-2"
-          >
-            {["Visa", "Mastercard", "Stripe", "Razorpay", "COD"].map(
-              (method) => (
-                <span
-                  className="rounded bg-surface-container px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-on-surface-variant"
-                  key={method}
-                >
-                  {method}
-                </span>
-              ),
-            )}
-          </div>
-          <label
-            className="mt-5 block text-xs font-medium text-on-surface-variant"
-            htmlFor="footer-email"
-          >
-            Stay updated
-          </label>
-          <div className="mt-2 flex">
-            <input
-              className="min-w-0 flex-1 rounded-l-lg border border-border-subtle bg-surface-container-low px-3 py-2 text-xs text-foreground outline-none placeholder:text-text-muted focus:border-primary"
-              id="footer-email"
-              placeholder="Your email address"
-              type="email"
-            />
-            <button
-              className="rounded-r-lg bg-primary-container px-3 text-xs font-semibold text-white transition-colors hover:bg-primary"
-              type="button"
-            >
-              Subscribe
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-border-subtle">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>© 2026 ShopEase Inc. All rights reserved.</p>
-          <nav aria-label="Legal">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              <li>
-                <Link
-                  className="hover:text-primary"
-                  href="/privacy"
-                  prefetch={false}
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:text-primary"
-                  href="/terms"
-                  prefetch={false}
-                >
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="hover:text-primary"
-                  href="/cookies"
-                  prefetch={false}
-                >
-                  Cookie Settings
-                </Link>
-              </li>
+          <nav aria-label="Customer support">
+            <h2 className="font-display text-sm font-semibold text-foreground">
+              Customer Support
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {footerLinks.support.map((link) => (
+                <li key={link.id}>
+                  <Link
+                    className="text-sm text-text-muted transition-colors hover:text-primary"
+                    href={link.href}
+                    prefetch={false}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
+
+          <div>
+            <h2 className="font-display text-sm font-semibold text-foreground">
+              Newsletter
+            </h2>
+            <p className="mt-2 text-xs text-text-muted">
+              Subscribe for exclusive offers and updates.
+            </p>
+            <form className="mt-3 flex gap-2" action="/newsletter" method="POST">
+              <label className="sr-only" htmlFor="footer-email">
+                Email address
+              </label>
+              <input
+                className="flex-1 min-w-0 rounded-lg border border-border-subtle bg-surface-container-low px-3 py-2 text-xs text-foreground outline-none placeholder:text-text-muted focus:border-primary"
+                id="footer-email"
+                placeholder="Email address"
+                type="email"
+                required
+              />
+              <button
+                className="shrink-0 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
+                type="submit"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-border-subtle pt-4">
+          <p className="text-center text-xs text-text-muted sm:text-left">
+            &copy; 2026 ShopEase. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

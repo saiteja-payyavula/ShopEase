@@ -40,6 +40,7 @@ export function ProductDetails({
   const [activeTab, setActiveTab] = useState<DetailTab>("description");
   const [notice, setNotice] = useState("");
   const [noticeIsError, setNoticeIsError] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const { addItem, itemCount, isLoaded } = useCart();
   const {
     isLoaded: isWishlistLoaded,
@@ -60,6 +61,7 @@ export function ProductDetails({
       : 0;
   const selectedImage =
     details.gallery[selectedImageIndex] ?? details.gallery[0];
+  const savingsAmount = originalPrice && originalPrice > price ? originalPrice - price : 0;
 
   async function addToCart() {
     const error = await addItem(product, quantity, {
@@ -92,6 +94,29 @@ export function ProductDetails({
     );
   }
 
+  function openLightbox(index: number) {
+    setSelectedImageIndex(index);
+    setIsLightboxOpen(true);
+  }
+
+  function closeLightbox() {
+    setIsLightboxOpen(false);
+  }
+
+  function handleLightboxKeyDown(event: React.KeyboardEvent) {
+    if (event.key === "Escape") {
+      closeLightbox();
+    } else if (event.key === "ArrowLeft") {
+      setSelectedImageIndex((prev) =>
+        prev === 0 ? details.gallery.length - 1 : prev - 1,
+      );
+    } else if (event.key === "ArrowRight") {
+      setSelectedImageIndex((prev) =>
+        prev === details.gallery.length - 1 ? 0 : prev + 1,
+      );
+    }
+  }
+
   return (
     <main className="min-h-screen bg-background">
       <nav
@@ -119,7 +144,7 @@ export function ProductDetails({
 
       <section className="mx-auto grid w-full max-w-7xl gap-7 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-2 lg:gap-10 lg:px-8">
         <div className="grid content-start gap-3 lg:sticky lg:top-40">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface-card p-3 shadow-sm sm:aspect-square sm:p-5">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface-card p-3 shadow-sm sm:aspect-square sm:p-5">
             {details.badges && details.badges.length > 0 && (
               <div className="absolute left-5 top-5 z-10 flex flex-col gap-2">
                 {details.badges.map((badge, index) => (
@@ -137,15 +162,22 @@ export function ProductDetails({
               </div>
             )}
             {selectedImage && (
-              <Image
-                alt={selectedImage.alt}
-                className="object-contain"
-                fill
-                loading="eager"
-                unoptimized
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                src={selectedImage.src}
-              />
+              <button
+                aria-label={`Zoom ${selectedImage.alt}`}
+                className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
+                onClick={() => openLightbox(selectedImageIndex)}
+                type="button"
+              >
+                <Image
+                  alt={selectedImage.alt}
+                  className="object-contain transition-transform duration-500 hover:scale-[1.02]"
+                  fill
+                  loading="eager"
+                  unoptimized
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  src={selectedImage.src}
+                />
+              </button>
             )}
             {product.badge && (
               <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-primary shadow-sm backdrop-blur">
@@ -169,6 +201,7 @@ export function ProductDetails({
                 }`}
                 key={`${image.label}-${image.src}`}
                 onClick={() => setSelectedImageIndex(index)}
+                onDoubleClick={() => openLightbox(index)}
                 type="button"
               >
                 <Image
@@ -183,7 +216,7 @@ export function ProductDetails({
             ))}
           </div>
           <p className="text-center text-xs text-text-muted">
-            Select an image to view another product angle.
+            Select an image to view another product angle. Double-click to zoom.
           </p>
         </div>
 
@@ -193,19 +226,19 @@ export function ProductDetails({
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
                 {product.brand}
               </span>
-              <span className="rounded-full bg-secondary-container px-3 py-1 text-[10px] font-semibold text-secondary">
+              <span className="rounded-full bg-primary-light px-3 py-1 text-[10px] font-semibold text-primary">
                 {product.category}
               </span>
             </div>
-            <h1 className="font-display text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl">
               {details.title ?? product.name}
             </h1>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
               <span
                 aria-label={`${product.rating.toFixed(1)} out of 5 stars`}
-                className="font-semibold text-foreground"
+                className="inline-flex items-center gap-1 font-semibold text-foreground"
               >
-                <span className="text-amber-500">★</span>{" "}
+                <StorefrontIcon className="size-4 text-primary" name="star" />
                 {product.rating.toFixed(1)}
               </span>
               <button
@@ -226,7 +259,7 @@ export function ProductDetails({
 
           <div className="rounded-2xl bg-surface-card p-4 shadow-sm sm:p-5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-              <span className="font-display text-3xl font-bold text-primary-container sm:text-4xl">
+              <span className="font-display text-3xl font-bold text-foreground sm:text-4xl">
                 {formatPrice(price)}
               </span>
               {originalPrice && originalPrice > price && (
@@ -234,8 +267,9 @@ export function ProductDetails({
                   <span className="text-base text-text-muted line-through">
                     {formatPrice(originalPrice)}
                   </span>
-                  <span className="rounded-full bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700">
-                    Save {formatPrice(originalPrice - price)} ({discountPercent}% off)
+                  <span className="inline-flex items-center gap-1 rounded-full bg-primary-light px-2.5 py-1 text-xs font-bold text-primary">
+                    <StorefrontIcon className="size-3" name="sparkles" />
+                    Save {formatPrice(savingsAmount)} ({discountPercent}% off)
                   </span>
                 </>
               )}
@@ -274,7 +308,7 @@ export function ProductDetails({
                 {details.colors.map((color) => (
                   <button
                     aria-checked={selectedColor === color.name}
-                    aria-label={color.name}
+                    aria-label={`Select color ${color.name}`}
                     className={`size-10 rounded-full border-2 border-white shadow-sm ring-offset-2 transition ${
                       selectedColor === color.name
                         ? "ring-2 ring-primary"
@@ -284,6 +318,7 @@ export function ProductDetails({
                     onClick={() => setSelectedColor(color.name)}
                     role="radio"
                     style={{ backgroundColor: color.hex }}
+                    title={color.name}
                     type="button"
                   />
                 ))}
@@ -310,23 +345,27 @@ export function ProductDetails({
                     onClick={() => setSelectedEditionIndex(index)}
                     type="button"
                   >
-                    <span className="block text-sm font-bold text-foreground">
-                      {edition.name}
-                    </span>
-                    <span className="mt-1 block min-h-10 text-xs leading-5 text-text-muted">
-                      {edition.description}
-                    </span>
-                    <span className="mt-2 block font-semibold text-primary">
-                      {formatPrice(editionPrice)}
-                    </span>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <span className="block text-sm font-bold text-foreground truncate">
+                          {edition.name}
+                        </span>
+                        <span className="mt-1 block text-xs leading-5 text-text-muted">
+                          {edition.description}
+                        </span>
+                      </div>
+                      <span className="shrink-0 font-semibold text-primary whitespace-nowrap">
+                        {formatPrice(editionPrice)}
+                      </span>
+                    </div>
                   </button>
                 );
               })}
             </div>
           </fieldset>
 
-          <div className="grid grid-cols-[auto_1fr] gap-3 sm:grid-cols-[auto_1fr_1fr]">
-            <div className="flex h-12 items-center rounded-xl bg-surface-card px-1 shadow-sm">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+            <div className="flex h-12 items-center rounded-xl bg-surface-card px-1 shadow-sm sm:min-w-[140px]">
               <button
                 aria-label="Decrease quantity"
                 className="grid size-10 place-items-center rounded-lg text-lg hover:bg-surface-container disabled:opacity-40"
@@ -334,7 +373,7 @@ export function ProductDetails({
                 onClick={() => setQuantity((value) => Math.max(1, value - 1))}
                 type="button"
               >
-                −
+                <StorefrontIcon className="size-5" name="minus" />
               </button>
               <span aria-label="Quantity" className="w-8 text-center text-sm font-semibold">
                 {quantity}
@@ -346,37 +385,26 @@ export function ProductDetails({
                 onClick={() => setQuantity((value) => Math.min(10, value + 1))}
                 type="button"
               >
-                +
+                <StorefrontIcon className="size-5" name="plus" />
               </button>
             </div>
             <button
-              className="h-12 rounded-xl bg-surface-card px-3 text-sm font-semibold text-foreground shadow-sm transition hover:bg-surface-container disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-1"
+              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={!product.inStock || !isLoaded}
               onClick={() => void addToCart()}
               type="button"
             >
+              <StorefrontIcon className="size-4" name="shopping-bag" />
               Add to Cart
               {itemCount > 0 && (
-                <span className="ml-1 text-primary">({itemCount})</span>
+                <span className="ml-1 bg-white/20 rounded-full px-2 text-xs">
+                  ({itemCount})
+                </span>
               )}
             </button>
             <button
-              className="col-span-2 h-12 rounded-xl bg-primary-container px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-primary disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-1"
-              disabled={!product.inStock}
-              onClick={() =>
-                setNotice(
-                  `Demo checkout ready for ${quantity} ${product.name}. No order has been placed.`,
-                )
-              }
-              type="button"
-            >
-              Buy Now
-            </button>
-            <button
               aria-pressed={productIsSaved}
-              className={`col-span-2 flex h-11 items-center justify-center gap-2 rounded-xl border border-border-subtle px-4 text-sm font-semibold transition hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-3 ${
-                productIsSaved ? "text-feedback-danger" : "text-foreground"
-              }`}
+              className="flex h-12 items-center justify-center gap-2 rounded-xl border border-border-subtle bg-white px-4 text-sm font-semibold transition hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={!isWishlistLoaded}
               onClick={() => void toggleWishlist()}
               type="button"
@@ -386,7 +414,12 @@ export function ProductDetails({
                 fill={productIsSaved ? "currentColor" : "none"}
                 name="heart"
               />
-              {productIsSaved ? "Remove from Wishlist" : "Add to Wishlist"}
+              <span className="hidden sm:inline">
+                {productIsSaved ? "Remove from Wishlist" : "Add to Wishlist"}
+              </span>
+              <span className="sr-only">
+                {productIsSaved ? "Remove from Wishlist" : "Add to Wishlist"}
+              </span>
             </button>
           </div>
 
@@ -396,7 +429,7 @@ export function ProductDetails({
               className={`rounded-lg px-3 py-2 text-sm ${
                 noticeIsError
                   ? "bg-feedback-danger/10 text-feedback-danger"
-                  : "bg-primary-fixed text-foreground"
+                  : "bg-primary-light text-primary"
               }`}
               role={noticeIsError ? "alert" : "status"}
             >
@@ -437,7 +470,7 @@ export function ProductDetails({
               aria-selected={activeTab === tab.id}
               className={`shrink-0 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
                 activeTab === tab.id
-                  ? "bg-primary-container text-white shadow-sm"
+                  ? "bg-primary text-white shadow-sm"
                   : "text-text-muted hover:bg-surface-container hover:text-foreground"
               }`}
               id={`product-tab-${tab.id}`}
@@ -517,8 +550,14 @@ export function ProductDetails({
                   <p className="font-display text-4xl font-bold text-foreground">
                     {product.rating.toFixed(1)}
                   </p>
-                  <p aria-hidden="true" className="mt-1 text-amber-500">
-                    ★★★★★
+                  <p aria-hidden="true" className="mt-1 text-primary">
+                    <span className="flex items-center justify-center gap-0.5">
+                      <StorefrontIcon className="size-4" name="star" />
+                      <StorefrontIcon className="size-4" name="star" />
+                      <StorefrontIcon className="size-4" name="star" />
+                      <StorefrontIcon className="size-4" name="star" />
+                      <StorefrontIcon className="size-4" name="star" />
+                    </span>
                   </p>
                   <p className="mt-1 text-xs text-text-muted">
                     {new Intl.NumberFormat("en-IN").format(product.reviewCount)}{" "}
@@ -530,10 +569,10 @@ export function ProductDetails({
                     <div className="flex items-center gap-3 text-xs" key={index}>
                       <span className="w-10 text-text-muted">{5 - index} star</span>
                       <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-container">
-                        <div
-                          className="h-full rounded-full bg-amber-400"
-                          style={{ width: `${percentage}%` }}
-                        />
+                          <div
+                            className="h-full rounded-full bg-primary"
+                            style={{ width: `${percentage}%` }}
+                          />
                       </div>
                       <span className="w-8 text-right text-text-muted">
                         {percentage}%
@@ -558,9 +597,18 @@ export function ProductDetails({
                     </div>
                     <span
                       aria-label={`${review.rating} out of 5 stars`}
-                      className="text-sm text-amber-500"
+                      className="inline-flex items-center gap-0.5 text-sm text-primary"
                     >
-                      {"★".repeat(Math.round(review.rating))}
+                      {[...Array(5)].map((_, i) => (
+                        <StorefrontIcon
+                          key={i}
+                          className={`size-4 ${
+                            i < Math.round(review.rating) ? "text-primary" : "text-text-muted"
+                          }`}
+                          fill={i < Math.round(review.rating) ? "currentColor" : "none"}
+                          name="star"
+                        />
+                      ))}
                     </span>
                   </div>
                   <h4 className="mt-4 text-sm font-semibold text-foreground">
@@ -618,6 +666,97 @@ export function ProductDetails({
             </div>
           </div>
         </section>
+      )}
+
+      {isLightboxOpen && (
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          onClick={closeLightbox}
+          onKeyDown={handleLightboxKeyDown}
+          role="dialog"
+          tabIndex={-1}
+        >
+          <div
+            className="relative max-w-4xl w-full aspect-square max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              aria-label="Close image zoom"
+              className="absolute -top-12 right-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              onClick={closeLightbox}
+              type="button"
+            >
+              <StorefrontIcon className="size-5" name="eye" />
+            </button>
+            <button
+              aria-label="Previous image"
+              className="absolute left-4 top-1/2 z-10 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-0"
+              onClick={() =>
+                setSelectedImageIndex((prev) =>
+                  prev === 0 ? details.gallery.length - 1 : prev - 1,
+                )
+              }
+              onClickCapture={(e) => e.stopPropagation()}
+              type="button"
+            >
+              <StorefrontIcon className="size-6" name="chevron-down" />
+            </button>
+            <Image
+              alt={details.gallery[selectedImageIndex]?.alt}
+              className="object-contain"
+              fill
+              priority
+              unoptimized
+              sizes="100vw"
+              src={details.gallery[selectedImageIndex]?.src}
+            />
+            <button
+              aria-label="Next image"
+              className="absolute right-4 top-1/2 z-10 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-0"
+              onClick={() =>
+                setSelectedImageIndex((prev) =>
+                  prev === details.gallery.length - 1 ? 0 : prev + 1,
+                )
+              }
+              onClickCapture={(e) => e.stopPropagation()}
+              type="button"
+            >
+              <StorefrontIcon className="size-6" name="chevron-down" style={{ transform: "rotate(180deg)" }} />
+            </button>
+          </div>
+          <div
+            aria-label="Zoom thumbnails"
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2"
+            role="tablist"
+          >
+            {details.gallery.map((image, index) => (
+              <button
+                aria-label={`View ${image.label} image in zoom`}
+                aria-selected={selectedImageIndex === index}
+                className={`relative aspect-square w-16 overflow-hidden rounded-lg transition ${
+                  selectedImageIndex === index
+                    ? "ring-2 ring-white"
+                    : "opacity-50 hover:opacity-75"
+                }`}
+                key={`${image.label}-${image.src}`}
+                onClick={() => setSelectedImageIndex(index)}
+                onClickCapture={(e) => e.stopPropagation()}
+                role="tab"
+                type="button"
+              >
+                <Image
+                  alt=""
+                  className="rounded-md object-cover"
+                  fill
+                  unoptimized
+                  sizes="64px"
+                  src={image.src}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
       )}
     </main>
   );

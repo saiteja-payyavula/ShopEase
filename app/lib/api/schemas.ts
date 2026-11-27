@@ -13,7 +13,7 @@ export const signupSchema = z.object({
   name: z.string().trim().min(2).max(120),
   email: emailSchema,
   phone: z.string().trim().max(20).optional(),
-  password: z.string().min(12).max(128),
+  password: z.string().min(8).max(128),
 });
 
 export const loginSchema = z.object({
@@ -108,6 +108,23 @@ const addressSchema = z.object({
   state: z.string().trim().min(2).max(100),
   postalCode: z.string().trim().regex(/^[1-9]\d{5}$/),
   country: z.string().trim().min(2).max(100).default("India"),
+});
+
+export const guestOrderItemSchema = z.object({
+  productSlug: z.string().trim().min(1).max(180),
+  quantity: z.number().int().min(1).max(99),
+  selectedColor: z.string().trim().max(80).optional(),
+  selectedVariant: z.string().trim().min(1).max(120).default("Standard Edition"),
+});
+
+export const guestOrderCreateSchema = z.object({
+  customerName: z.string().trim().min(2).max(120),
+  customerEmail: emailSchema,
+  contactPhone: phoneSchema,
+  address: addressSchema,
+  shippingMethod: z.enum(["STANDARD", "EXPRESS"]).default("STANDARD"),
+  paymentMethod: z.enum(["COD", "UPI", "CARD"]).default("COD"),
+  items: z.array(guestOrderItemSchema).min(1).max(50),
 });
 
 export const orderCreateSchema = z

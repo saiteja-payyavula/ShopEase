@@ -7,7 +7,7 @@ import { StorefrontIcon } from "../storefront-icons";
 
 const categoryStyles: Record<string, { tone: string; icon: ReactNode }> = {
   electronics: {
-    tone: "bg-primary-fixed text-primary",
+    tone: "bg-primary-light text-primary",
     icon: (
       <>
         <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
@@ -16,11 +16,11 @@ const categoryStyles: Record<string, { tone: string; icon: ReactNode }> = {
     ),
   },
   "fashion-apparel": {
-    tone: "bg-blue-100 text-blue-800",
+    tone: "bg-primary-light text-primary",
     icon: <path d="m8 4 4 2 4-2 5 3-2 4-3-1v10H8V10l-3 1-2-4 5-3Z" />,
   },
   "home-living": {
-    tone: "bg-surface-container-high text-on-surface-variant",
+    tone: "bg-primary-light text-primary",
     icon: (
       <>
         <path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1v-9Z" />
@@ -29,7 +29,7 @@ const categoryStyles: Record<string, { tone: string; icon: ReactNode }> = {
     ),
   },
   "beauty-personal-care": {
-    tone: "bg-red-100 text-red-700",
+    tone: "bg-primary-light text-primary",
     icon: (
       <>
         <path d="M12 21s-7-4.4-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.6-7 11-7 11Z" />
@@ -38,7 +38,7 @@ const categoryStyles: Record<string, { tone: string; icon: ReactNode }> = {
     ),
   },
   "sports-outdoors": {
-    tone: "bg-indigo-100 text-indigo-800",
+    tone: "bg-primary-light text-primary",
     icon: (
       <>
         <path d="M6 9v6m12-6v6M3 10v4m18-4v4M6 12h12" />
@@ -73,12 +73,12 @@ export function HomeCategorySection() {
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
             Curated Collections
           </span>
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[28px]">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Shop by Category
           </h2>
           <p className="mt-1 text-sm text-text-muted">
@@ -86,7 +86,7 @@ export function HomeCategorySection() {
           </p>
         </div>
         <Link
-          className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-container"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-hover shrink-0"
           href="/products"
           prefetch={false}
         >
@@ -98,7 +98,7 @@ export function HomeCategorySection() {
       {isLoading ? (
         <div
           aria-busy="true"
-          className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
+          className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
           role="status"
         >
           {Array.from({ length: 5 }, (_, index) => (
@@ -115,7 +115,7 @@ export function HomeCategorySection() {
             {error}
           </p>
           <button
-            className="mt-3 rounded-lg bg-primary-container px-4 py-2 text-sm font-semibold text-white hover:bg-primary"
+            className="mt-3 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
             onClick={retry}
             type="button"
           >
@@ -127,7 +127,7 @@ export function HomeCategorySection() {
           Categories will appear here when available.
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {categories.map((category) => {
             const count =
               category.productCount +
@@ -141,7 +141,7 @@ export function HomeCategorySection() {
 
             return (
               <Link
-                className="group flex min-h-36 flex-col items-center justify-center rounded-xl bg-surface-card p-4 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                className="group flex min-h-36 flex-col items-center justify-center rounded-xl bg-surface-card p-4 text-center shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
                 href={`/products?category=${encodeURIComponent(category.slug)}`}
                 key={category.id}
                 prefetch={false}

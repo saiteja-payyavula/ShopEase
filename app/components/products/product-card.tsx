@@ -29,16 +29,16 @@ export function ProductCard({
     : 0;
 
   return (
-    <article className="group flex h-full flex-col rounded-xl bg-surface-card p-3 shadow-sm transition-shadow duration-200 hover:shadow-lg sm:p-4">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface-container-low">
+    <article className="group flex h-full flex-col rounded-xl bg-surface-card shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-xl bg-surface-container-low">
         <Link
           aria-label={`View ${product.name}`}
-          className="absolute inset-0"
+          className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
           href={`/products/${product.id}`}
         >
           <Image
             alt={product.imageAlt}
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
             fill
             unoptimized
             sizes="(max-width: 639px) 46vw, (max-width: 1023px) 30vw, 240px"
@@ -46,12 +46,12 @@ export function ProductCard({
           />
           <div className="absolute left-2 top-2 flex max-w-[75%] flex-col items-start gap-1">
             {product.badge && (
-              <span className="rounded-full bg-primary px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
+              <span className="rounded-full bg-primary px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-white shadow-sm">
                 {product.badge}
               </span>
             )}
             {discountPercent > 0 && (
-              <span className="rounded-full bg-feedback-danger px-2 py-1 text-[9px] font-bold text-white">
+              <span className="rounded-full bg-feedback-danger px-2 py-1 text-[9px] font-bold text-white shadow-sm">
                 -{discountPercent}%
               </span>
             )}
@@ -64,7 +64,7 @@ export function ProductCard({
               : `Add ${product.name} to wishlist`
           }
           aria-pressed={saved}
-          className={`absolute right-2 top-2 z-10 flex size-8 items-center justify-center rounded-full bg-white/95 shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+          className={`absolute right-2 top-2 z-10 flex size-9 items-center justify-center rounded-full bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 hover:bg-white hover:scale-110 ${
             saved
               ? "text-feedback-danger"
               : "text-text-muted hover:text-feedback-danger"
@@ -93,7 +93,7 @@ export function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col pt-3">
+      <div className="flex flex-1 flex-col p-4 pt-3">
         <div className="flex items-center justify-between gap-2">
           <span className="truncate text-[10px] font-bold uppercase tracking-wider text-text-muted">
             {product.brand}
@@ -113,15 +113,16 @@ export function ProductCard({
           </span>
         </div>
         <p className="mt-1 text-[10px] text-text-muted">{product.category}</p>
-        <h2 className="mt-1 line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-foreground transition-colors group-hover:text-primary">
+        <h2 className="mt-1.5 line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-foreground transition-colors group-hover:text-primary">
           <Link href={`/products/${product.id}`}>{product.name}</Link>
         </h2>
         <div className="mt-2 flex items-center gap-1.5 text-xs">
           <span
             aria-label={`${product.rating} out of 5 stars`}
-            className="font-semibold text-amber-500"
+            className="font-semibold text-primary"
           >
-            ★ {product.rating.toFixed(1)}
+            <StorefrontIcon className="size-3" name="star" />
+            {product.rating.toFixed(1)}
           </span>
           <span className="text-text-muted">
             ({new Intl.NumberFormat("en-IN").format(product.reviewCount)})
@@ -139,7 +140,7 @@ export function ProductCard({
           )}
         </div>
         <button
-          className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary-container text-xs font-semibold text-white shadow-sm transition-colors hover:bg-primary active:scale-[0.99]"
+          className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary-hover hover:shadow-md active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-sm"
           disabled={!product.inStock || !isLoaded}
           onClick={() => onAddToCart(product)}
           type="button"

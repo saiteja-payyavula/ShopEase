@@ -117,25 +117,25 @@ export function AdminOverview() {
         <AdminMetricCard
           detail="Excludes cancelled orders"
           label="Total revenue"
-          tone="green"
+          tone="primary"
           value={formatPrice(data.metrics.revenue)}
         />
         <AdminMetricCard
           detail="All database orders"
           label="Total orders"
-          tone="blue"
+          tone="primary"
           value={data.metrics.orders.toLocaleString("en-IN")}
         />
         <AdminMetricCard
           detail="Registered customer accounts"
           label="Total customers"
-          tone="violet"
+          tone="primary"
           value={data.metrics.customers.toLocaleString("en-IN")}
         />
         <AdminMetricCard
           detail={`${data.metrics.lowStockProducts} at or below 5 units`}
           label="Active products"
-          tone="amber"
+          tone="primary"
           value={data.metrics.products.toLocaleString("en-IN")}
         />
       </section>

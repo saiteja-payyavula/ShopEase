@@ -1,4 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import type { ReactNode } from "react";
+import { StorefrontIcon } from "../storefront-icons";
 
 export function AccountPageShell({
   eyebrow,
@@ -78,6 +82,9 @@ export function AccountField({
   error?: string;
   required?: boolean;
 }) {
+  const [showPassword, setShowPassword] = useState(false);
+  const isPasswordField = type === "password";
+
   return (
     <div className="min-w-0">
       <label
@@ -87,22 +94,37 @@ export function AccountField({
         {label}
         {required && <span className="ml-1 text-feedback-danger">*</span>}
       </label>
-      <input
-        aria-describedby={error ? `${id}-error` : undefined}
-        aria-invalid={Boolean(error)}
-        autoComplete={autoComplete}
-        className={`h-11 w-full rounded-lg border bg-white px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-focus-ring/40 ${
-          error ? "border-feedback-danger" : "border-border-subtle"
-        }`}
-        id={id}
-        inputMode={inputMode}
-        maxLength={maxLength}
-        minLength={minLength}
-        onChange={(event) => onChange(event.target.value)}
-        required={required}
-        type={type}
-        value={value}
-      />
+      <div className="relative">
+        <input
+          aria-describedby={error ? `${id}-error` : undefined}
+          aria-invalid={Boolean(error)}
+          autoComplete={autoComplete}
+          className={`h-11 w-full rounded-lg border bg-white px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-focus-ring/40 ${
+            error ? "border-feedback-danger" : "border-border-subtle"
+          } ${isPasswordField ? "pr-11" : ""}`}
+          id={id}
+          inputMode={inputMode}
+          maxLength={maxLength}
+          minLength={minLength}
+          onChange={(event) => onChange(event.target.value)}
+          required={required}
+          type={isPasswordField && showPassword ? "text" : type}
+          value={value}
+        />
+        {isPasswordField && (
+          <button
+            type="button"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/40 rounded"
+            onClick={() => setShowPassword((prev) => !prev)}
+          >
+            <StorefrontIcon
+              className="size-5"
+              name={showPassword ? "eye-off" : "eye"}
+            />
+          </button>
+        )}
+      </div>
       {error && (
         <p className="mt-1 text-xs text-feedback-danger" id={`${id}-error`}>
           {error}

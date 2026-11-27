@@ -202,7 +202,7 @@ function ProductFilters({
               onChange={() => onMinimumRatingChange(rating)}
               type="radio"
             />
-            <span className="text-amber-500" aria-hidden="true">
+            <span className="text-primary" aria-hidden="true">
               {"★".repeat(rating)}
               <span className="text-surface-container-high">
                 {"★".repeat(5 - rating)}
@@ -708,7 +708,7 @@ export function ProductListingPage({
             className={`mb-4 rounded-lg px-4 py-2 text-sm ${
               cartNoticeIsError
                 ? "bg-feedback-danger/10 text-feedback-danger"
-                : "bg-green-50 text-feedback-success"
+                : "bg-primary-light text-primary"
             }`}
             role={cartNoticeIsError ? "alert" : "status"}
           >
@@ -724,7 +724,7 @@ export function ProductListingPage({
 
         {categoriesError && (
           <p
-            className="mb-4 flex flex-wrap items-center gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-feedback-danger"
+            className="mb-4 flex flex-wrap items-center gap-2 rounded-lg bg-feedback-danger/10 px-4 py-3 text-sm text-feedback-danger"
             role="alert"
           >
             Categories could not be loaded.
@@ -735,7 +735,7 @@ export function ProductListingPage({
         )}
 
         {error && (
-          <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-feedback-danger" role="alert">
+          <div className="mb-4 rounded-lg bg-feedback-danger/10 px-4 py-3 text-sm text-feedback-danger" role="alert">
             <p>{error}</p>
             <button
               className="mt-2 font-semibold underline"
@@ -941,7 +941,7 @@ function FilterChip({
 }) {
   return (
     <button
-      className="inline-flex items-center gap-1 rounded-full bg-surface-container px-3 py-1.5 text-[10px] font-medium text-on-surface-variant transition-colors hover:bg-red-100 hover:text-feedback-danger"
+      className="inline-flex items-center gap-1 rounded-full bg-surface-container px-3 py-1.5 text-[10px] font-medium text-on-surface-variant transition-colors hover:bg-primary-light hover:text-primary"
       onClick={onRemove}
       type="button"
     >
