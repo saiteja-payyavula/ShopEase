@@ -81,8 +81,15 @@ export function errorResponse(error: unknown) {
 
   const errorName =
     error instanceof Error ? error.name : "UnknownError";
-  console.error("ShopEase API request failed.", { errorName, prismaCode });
-  return NextResponse.json(
+const errorMessage =
+  error instanceof Error ? error.message : String(error);
+
+console.error("ShopEase API request failed.", {
+  errorName,
+  prismaCode,
+  errorMessage,
+}); 
+return NextResponse.json(
     {
       error: {
         code: "INTERNAL_ERROR",
